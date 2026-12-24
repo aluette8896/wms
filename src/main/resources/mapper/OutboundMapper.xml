@@ -1,0 +1,266 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="org.example.wms.mapper.OutboundMapper">
+  <resultMap id="BaseResultMap" type="org.example.wms.entity.Outbound">
+    <id column="id" jdbcType="BIGINT" property="id" />
+    <result column="outbound_no" jdbcType="VARCHAR" property="outboundNo" />
+    <result column="warehouse_id" jdbcType="BIGINT" property="warehouseId" />
+    <result column="outbound_type" jdbcType="VARCHAR" property="outboundType" />
+    <result column="customer_id" jdbcType="BIGINT" property="customerId" />
+    <result column="customer_name" jdbcType="VARCHAR" property="customerName" />
+    <result column="customer_phone" jdbcType="VARCHAR" property="customerPhone" />
+    <result column="outbound_status" jdbcType="VARCHAR" property="outboundStatus" />
+    <result column="create_by" jdbcType="BIGINT" property="createBy" />
+    <result column="update_by" jdbcType="BIGINT" property="updateBy" />
+    <result column="create_time" jdbcType="TIMESTAMP" property="createTime" />
+    <result column="update_time" jdbcType="TIMESTAMP" property="updateTime" />
+    <result column="outbound_date" jdbcType="DATE" property="outboundDate" />
+    <result column="remark" jdbcType="VARCHAR" property="remark" />
+  </resultMap>
+  <sql id="Base_Column_List">
+    id, outbound_no, warehouse_id, outbound_type, customer_id, 
+    customer_name, customer_phone, outbound_status, create_by, 
+    update_by, create_time, update_time, outbound_date, remark
+  </sql>
+  <select id="selectByPrimaryKey" parameterType="java.lang.Long" resultMap="BaseResultMap">
+    select 
+    <include refid="Base_Column_List" />
+    from outbound
+    where id = #{id,jdbcType=BIGINT}
+  </select>
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.Long">
+    delete from outbound
+    where id = #{id,jdbcType=BIGINT}
+  </delete>
+  <insert id="insert" parameterType="org.example.wms.entity.Outbound">
+    insert into outbound (id, outbound_no, warehouse_id, 
+      outbound_type, customer_id, customer_name, 
+      customer_phone, outbound_status, create_by, 
+      create_time, update_by, update_time, 
+      outbound_date, remark)
+    values (#{id,jdbcType=BIGINT}, #{outboundNo,jdbcType=VARCHAR}, #{warehouseId,jdbcType=BIGINT}, 
+      #{outboundType,jdbcType=VARCHAR}, #{customerId,jdbcType=BIGINT}, #{customerName,jdbcType=VARCHAR}, 
+      #{customerPhone,jdbcType=VARCHAR}, #{outboundStatus,jdbcType=VARCHAR}, #{createBy,jdbcType=BIGINT}, 
+      #{createTime,jdbcType=TIMESTAMP}, #{updateBy,jdbcType=BIGINT}, #{updateTime,jdbcType=TIMESTAMP}, 
+      #{outboundDate,jdbcType=DATE}, #{remark,jdbcType=VARCHAR})
+  </insert>
+  <insert id="insertSelective" parameterType="org.example.wms.entity.Outbound">
+    insert into outbound
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        id,
+      </if>
+      <if test="outboundNo != null">
+        outbound_no,
+      </if>
+      <if test="warehouseId != null">
+        warehouse_id,
+      </if>
+      <if test="outboundType != null">
+        outbound_type,
+      </if>
+      <if test="customerId != null">
+        customer_id,
+      </if>
+      <if test="customerName != null">
+        customer_name,
+      </if>
+      <if test="customerPhone != null">
+        customer_phone,
+      </if>
+      <if test="outboundStatus != null">
+        outbound_status,
+      </if>
+      <if test="createBy != null">
+        create_by,
+      </if>
+      <if test="updateBy != null">
+        update_by,
+      </if>
+      <if test="createTime != null">
+        create_time,
+      </if>
+      <if test="updateTime != null">
+        update_time,
+      </if>
+      <if test="outboundDate != null">
+        outbound_date,
+      </if>
+      <if test="remark != null">
+        remark,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        #{id,jdbcType=BIGINT},
+      </if>
+      <if test="outboundNo != null">
+        #{outboundNo,jdbcType=VARCHAR},
+      </if>
+      <if test="warehouseId != null">
+        #{warehouseId,jdbcType=BIGINT},
+      </if>
+      <if test="outboundType != null">
+        #{outboundType,jdbcType=VARCHAR},
+      </if>
+      <if test="customerId != null">
+        #{customerId,jdbcType=BIGINT},
+      </if>
+      <if test="customerName != null">
+        #{customerName,jdbcType=VARCHAR},
+      </if>
+      <if test="customerPhone != null">
+        #{customerPhone,jdbcType=VARCHAR},
+      </if>
+      <if test="outboundStatus != null">
+        #{outboundStatus,jdbcType=VARCHAR},
+      </if>
+      <if test="createBy != null">
+        #{createBy,jdbcType=BIGINT},
+      </if>
+      <if test="updateBy != null">
+        #{updateBy,jdbcType=BIGINT},
+      </if>
+      <if test="createTime != null">
+        #{createTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="updateTime != null">
+        #{updateTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="outboundDate != null">
+        #{outboundDate,jdbcType=DATE},
+      </if>
+      <if test="remark != null">
+        #{remark,jdbcType=VARCHAR},
+      </if>
+    </trim>
+  </insert>
+  <update id="updateByPrimaryKeySelective" parameterType="org.example.wms.entity.Outbound">
+    update outbound
+    <set>
+      <if test="outboundNo != null">
+        outbound_no = #{outboundNo,jdbcType=VARCHAR},
+      </if>
+      <if test="warehouseId != null">
+        warehouse_id = #{warehouseId,jdbcType=BIGINT},
+      </if>
+      <if test="outboundType != null">
+        outbound_type = #{outboundType,jdbcType=VARCHAR},
+      </if>
+      <if test="customerId != null">
+        customer_id = #{customerId,jdbcType=BIGINT},
+      </if>
+      <if test="customerName != null">
+        customer_name = #{customerName,jdbcType=VARCHAR},
+      </if>
+      <if test="customerPhone != null">
+        customer_phone = #{customerPhone,jdbcType=VARCHAR},
+      </if>
+      <if test="outboundStatus != null">
+        outbound_status = #{outboundStatus,jdbcType=VARCHAR},
+      </if>
+      <if test="createBy != null">
+        create_by = #{createBy,jdbcType=BIGINT},
+      </if>
+      <if test="updateBy != null">
+        update_by = #{updateBy,jdbcType=BIGINT},
+      </if>
+      <if test="createTime != null">
+        create_time = #{createTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="updateTime != null">
+        update_time = #{updateTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="outboundDate != null">
+        outbound_date = #{outboundDate,jdbcType=DATE},
+      </if>
+      <if test="remark != null">
+        remark = #{remark,jdbcType=VARCHAR},
+      </if>
+    </set>
+    where id = #{id,jdbcType=BIGINT}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="org.example.wms.entity.Outbound">
+    update outbound
+    set outbound_no = #{outboundNo,jdbcType=VARCHAR},
+      warehouse_id = #{warehouseId,jdbcType=BIGINT},
+      outbound_type = #{outboundType,jdbcType=VARCHAR},
+      customer_id = #{customerId,jdbcType=BIGINT},
+      customer_name = #{customerName,jdbcType=VARCHAR},
+      customer_phone = #{customerPhone,jdbcType=VARCHAR},
+      outbound_status = #{outboundStatus,jdbcType=VARCHAR},
+      create_by = #{createBy,jdbcType=BIGINT},
+      update_by = #{updateBy,jdbcType=BIGINT},
+      create_time = #{createTime,jdbcType=TIMESTAMP},
+      update_time = #{updateTime,jdbcType=TIMESTAMP},
+      outbound_date = #{outboundDate,jdbcType=DATE},
+      remark = #{remark,jdbcType=VARCHAR}
+    where id = #{id,jdbcType=BIGINT}
+  </update>
+  <select id="selectAll" resultMap="BaseResultMap">
+    select 
+    <include refid="Base_Column_List" />
+    from outbound
+  </select>
+  <select id="selectByCondition" parameterType="org.example.wms.entity.Outbound" resultMap="BaseResultMap">
+    select 
+    <include refid="Base_Column_List" />
+    from outbound
+    <where>
+      <if test="warehouseId != null">
+        and warehouse_id = #{warehouseId}
+      </if>
+      <if test="outboundType != null and outboundType != ''">
+        and outbound_type = #{outboundType}
+      </if>
+      <if test="outboundNo != null and outboundNo != ''">
+        and outbound_no like concat('%', #{outboundNo}, '%')
+      </if>
+      <if test="customerId != null">
+        and customer_id = #{customerId}
+      </if>
+      <if test="outboundStatus != null and outboundStatus != ''">
+        and outbound_status = #{outboundStatus}
+      </if>
+    </where>
+    order by create_time desc
+  </select>
+  <select id="selectMaxOutboundNoByPrefix" parameterType="java.lang.String" resultType="java.lang.String">
+    select max(outbound_no) from outbound
+    where outbound_no like concat(#{prefix}, '%')
+  </select>
+
+  <resultMap id="VOResultMap" type="org.example.wms.vo.OutboundVO">
+    <id column="id" jdbcType="BIGINT" property="id" />
+    <result column="outbound_no" jdbcType="VARCHAR" property="outboundNo" />
+    <result column="warehouse_id" jdbcType="BIGINT" property="warehouseId" />
+    <result column="warehouse_name" jdbcType="VARCHAR" property="warehouseName" />
+    <result column="outbound_type" jdbcType="VARCHAR" property="outboundType" />
+    <result column="customer_id" jdbcType="BIGINT" property="customerId" />
+    <result column="customer_name" jdbcType="VARCHAR" property="customerName" />
+    <result column="customer_phone" jdbcType="VARCHAR" property="customerPhone" />
+    <result column="outbound_status" jdbcType="VARCHAR" property="outboundStatus" />
+    <result column="create_time" jdbcType="TIMESTAMP" property="createTime" />
+    <result column="outbound_date" jdbcType="DATE" property="outboundDate" />
+    <result column="remark" jdbcType="VARCHAR" property="remark" />
+  </resultMap>
+
+  <select id="selectAllWithDetails" resultMap="VOResultMap">
+    SELECT
+      o.id,
+      o.outbound_no,
+      o.warehouse_id,
+      w.warehouse_name,
+      o.outbound_type,
+      o.customer_id,
+      o.customer_name,
+      o.customer_phone,
+      o.outbound_status,
+      o.create_time,
+      o.outbound_date,
+      o.remark
+    FROM outbound o
+    LEFT JOIN warehouse w ON o.warehouse_id = w.id
+    ORDER BY o.create_time DESC
+  </select>
+</mapper>

@@ -1,0 +1,240 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="org.example.wms.mapper.SupplierMapper">
+  <resultMap id="BaseResultMap" type="org.example.wms.entity.Supplier">
+    <id column="id" jdbcType="BIGINT" property="id" />
+    <result column="supplier_code" jdbcType="VARCHAR" property="supplierCode" />
+    <result column="supplier_name" jdbcType="VARCHAR" property="supplierName" />
+    <result column="supplier_level" jdbcType="VARCHAR" property="supplierLevel" />
+    <result column="supplier_status" jdbcType="VARCHAR" property="supplierStatus" />
+    <result column="contact_person" jdbcType="VARCHAR" property="contactPerson" />
+    <result column="phone" jdbcType="VARCHAR" property="phone" />
+    <result column="email" jdbcType="VARCHAR" property="email" />
+    <result column="address" jdbcType="VARCHAR" property="address" />
+    <result column="city" jdbcType="VARCHAR" property="city" />
+    <result column="province" jdbcType="VARCHAR" property="province" />
+    <result column="zipcode" jdbcType="VARCHAR" property="zipcode" />
+    <result column="business_scope" jdbcType="VARCHAR" property="businessScope" />
+    <result column="is_enabled" jdbcType="TINYINT" property="isEnabled" />
+  </resultMap>
+
+  <sql id="Base_Column_List">
+    id, supplier_code, supplier_name, supplier_level, supplier_status, contact_person, phone, email, address, city, province, zipcode, business_scope, is_enabled
+  </sql>
+
+  <select id="selectByPrimaryKey" parameterType="java.lang.Long" resultMap="BaseResultMap">
+    select
+    <include refid="Base_Column_List" />
+    from supplier
+    where id = #{id,jdbcType=BIGINT}
+  </select>
+
+  <select id="selectByCode" parameterType="java.lang.String" resultMap="BaseResultMap">
+    select
+    <include refid="Base_Column_List" />
+    from supplier
+    where supplier_code = #{code,jdbcType=VARCHAR}
+    limit 1
+  </select>
+
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.Long">
+    delete from supplier
+    where id = #{id,jdbcType=BIGINT}
+  </delete>
+
+  <insert id="insert" parameterType="org.example.wms.entity.Supplier" useGeneratedKeys="true" keyProperty="id">
+    insert into supplier (id, supplier_code, supplier_name, supplier_level, supplier_status, contact_person, phone, email, address, city, province, zipcode, business_scope, is_enabled)
+    values (#{id,jdbcType=BIGINT}, #{supplierCode,jdbcType=VARCHAR}, #{supplierName,jdbcType=VARCHAR}, #{supplierLevel,jdbcType=VARCHAR},
+      #{supplierStatus,jdbcType=VARCHAR}, #{contactPerson,jdbcType=VARCHAR}, #{phone,jdbcType=VARCHAR}, #{email,jdbcType=VARCHAR},
+      #{address,jdbcType=VARCHAR}, #{city,jdbcType=VARCHAR}, #{province,jdbcType=VARCHAR}, #{zipcode,jdbcType=VARCHAR},
+      #{businessScope,jdbcType=VARCHAR}, #{isEnabled,jdbcType=TINYINT})
+  </insert>
+
+  <insert id="insertSelective" parameterType="org.example.wms.entity.Supplier" useGeneratedKeys="true" keyProperty="id">
+    insert into supplier
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        id,
+      </if>
+      <if test="supplierCode != null">
+        supplier_code,
+      </if>
+      <if test="supplierName != null">
+        supplier_name,
+      </if>
+      <if test="supplierLevel != null">
+        supplier_level,
+      </if>
+      <if test="supplierStatus != null">
+        supplier_status,
+      </if>
+      <if test="contactPerson != null">
+        contact_person,
+      </if>
+      <if test="phone != null">
+        phone,
+      </if>
+      <if test="email != null">
+        email,
+      </if>
+      <if test="address != null">
+        address,
+      </if>
+      <if test="city != null">
+        city,
+      </if>
+      <if test="province != null">
+        province,
+      </if>
+      <if test="zipcode != null">
+        zipcode,
+      </if>
+      <if test="businessScope != null">
+        business_scope,
+      </if>
+      <if test="isEnabled != null">
+        is_enabled,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        #{id,jdbcType=BIGINT},
+      </if>
+      <if test="supplierCode != null">
+        #{supplierCode,jdbcType=VARCHAR},
+      </if>
+      <if test="supplierName != null">
+        #{supplierName,jdbcType=VARCHAR},
+      </if>
+      <if test="supplierLevel != null">
+        #{supplierLevel,jdbcType=VARCHAR},
+      </if>
+      <if test="supplierStatus != null">
+        #{supplierStatus,jdbcType=VARCHAR},
+      </if>
+      <if test="contactPerson != null">
+        #{contactPerson,jdbcType=VARCHAR},
+      </if>
+      <if test="phone != null">
+        #{phone,jdbcType=VARCHAR},
+      </if>
+      <if test="email != null">
+        #{email,jdbcType=VARCHAR},
+      </if>
+      <if test="address != null">
+        #{address,jdbcType=VARCHAR},
+      </if>
+      <if test="city != null">
+        #{city,jdbcType=VARCHAR},
+      </if>
+      <if test="province != null">
+        #{province,jdbcType=VARCHAR},
+      </if>
+      <if test="zipcode != null">
+        #{zipcode,jdbcType=VARCHAR},
+      </if>
+      <if test="businessScope != null">
+        #{businessScope,jdbcType=VARCHAR},
+      </if>
+      <if test="isEnabled != null">
+        #{isEnabled,jdbcType=TINYINT},
+      </if>
+    </trim>
+  </insert>
+
+  <update id="updateByPrimaryKeySelective" parameterType="org.example.wms.entity.Supplier">
+    update supplier
+    <set>
+      <if test="supplierCode != null">
+        supplier_code = #{supplierCode,jdbcType=VARCHAR},
+      </if>
+      <if test="supplierName != null">
+        supplier_name = #{supplierName,jdbcType=VARCHAR},
+      </if>
+      <if test="supplierLevel != null">
+        supplier_level = #{supplierLevel,jdbcType=VARCHAR},
+      </if>
+      <if test="supplierStatus != null">
+        supplier_status = #{supplierStatus,jdbcType=VARCHAR},
+      </if>
+      <if test="contactPerson != null">
+        contact_person = #{contactPerson,jdbcType=VARCHAR},
+      </if>
+      <if test="phone != null">
+        phone = #{phone,jdbcType=VARCHAR},
+      </if>
+      <if test="email != null">
+        email = #{email,jdbcType=VARCHAR},
+      </if>
+      <if test="address != null">
+        address = #{address,jdbcType=VARCHAR},
+      </if>
+      <if test="city != null">
+        city = #{city,jdbcType=VARCHAR},
+      </if>
+      <if test="province != null">
+        province = #{province,jdbcType=VARCHAR},
+      </if>
+      <if test="zipcode != null">
+        zipcode = #{zipcode,jdbcType=VARCHAR},
+      </if>
+      <if test="businessScope != null">
+        business_scope = #{businessScope,jdbcType=VARCHAR},
+      </if>
+      <if test="isEnabled != null">
+        is_enabled = #{isEnabled,jdbcType=TINYINT},
+      </if>
+    </set>
+    where id = #{id,jdbcType=BIGINT}
+  </update>
+
+  <update id="updateByPrimaryKey" parameterType="org.example.wms.entity.Supplier">
+    update supplier
+    set supplier_code = #{supplierCode,jdbcType=VARCHAR},
+      supplier_name = #{supplierName,jdbcType=VARCHAR},
+      supplier_level = #{supplierLevel,jdbcType=VARCHAR},
+      supplier_status = #{supplierStatus,jdbcType=VARCHAR},
+      contact_person = #{contactPerson,jdbcType=VARCHAR},
+      phone = #{phone,jdbcType=VARCHAR},
+      email = #{email,jdbcType=VARCHAR},
+      address = #{address,jdbcType=VARCHAR},
+      city = #{city,jdbcType=VARCHAR},
+      province = #{province,jdbcType=VARCHAR},
+      zipcode = #{zipcode,jdbcType=VARCHAR},
+      business_scope = #{businessScope,jdbcType=VARCHAR},
+      is_enabled = #{isEnabled,jdbcType=TINYINT}
+    where id = #{id,jdbcType=BIGINT}
+  </update>
+
+  <select id="selectAll" resultMap="BaseResultMap">
+    select
+    <include refid="Base_Column_List" />
+    from supplier
+    order by id desc
+  </select>
+
+  <select id="selectByCondition" parameterType="org.example.wms.entity.Supplier" resultMap="BaseResultMap">
+    select
+    <include refid="Base_Column_List" />
+    from supplier
+    <where>
+      <if test="supplierCode != null and supplierCode != ''">
+        and supplier_code like concat('%', #{supplierCode}, '%')
+      </if>
+      <if test="supplierName != null and supplierName != ''">
+        and supplier_name like concat('%', #{supplierName}, '%')
+      </if>
+      <if test="supplierLevel != null and supplierLevel != ''">
+        and supplier_level = #{supplierLevel}
+      </if>
+      <if test="supplierStatus != null and supplierStatus != ''">
+        and supplier_status = #{supplierStatus}
+      </if>
+      <if test="isEnabled != null">
+        and is_enabled = #{isEnabled}
+      </if>
+    </where>
+    order by id desc
+  </select>
+</mapper>
+

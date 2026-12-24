@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="org.example.wms.mapper.OutboundPickingTaskMapper">
+    <resultMap id="BaseResultMap" type="org.example.wms.entity.OutboundPickingTask">
+        <id column="id" jdbcType="BIGINT" property="id"/>
+        <result column="outbound_details_id" jdbcType="BIGINT" property="outboundDetailsId"/>
+        <result column="inventory_bin_id" jdbcType="BIGINT" property="inventoryBinId"/>
+        <result column="pallet_name" jdbcType="VARCHAR" property="palletName"/>
+        <result column="task_status" jdbcType="BOOLEAN" property="taskStatus"/>
+        <result column="to_picked_qty" jdbcType="DECIMAL" property="toPickedQty"/>
+        <result column="picked_qty" jdbcType="DECIMAL" property="pickedQty"/>
+        <result column="qty_unit" jdbcType="VARCHAR" property="qtyUnit"/>
+        <result column="operation_time" jdbcType="TIMESTAMP" property="operationTime"/>
+        <result column="operator_id" jdbcType="BIGINT" property="operatorId"/>
+        <result column="remark" jdbcType="VARCHAR" property="remark"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id, outbound_details_id, inventory_bin_id, pallet_name, task_status, to_picked_qty, picked_qty, qty_unit, operation_time, operator_id, remark
+    </sql>
+
+    <select id="selectByPrimaryKey" parameterType="java.lang.Long" resultMap="BaseResultMap">
+        SELECT <include refid="Base_Column_List"/>
+        FROM outbound_picking_task
+        WHERE id = #{id,jdbcType=BIGINT}
+    </select>
+
+    <delete id="deleteByPrimaryKey" parameterType="java.lang.Long">
+        DELETE FROM outbound_picking_task
+        WHERE id = #{id,jdbcType=BIGINT}
+    </delete>
+
+    <insert id="insert" parameterType="org.example.wms.entity.OutboundPickingTask">
+        INSERT INTO outbound_picking_task (id, outbound_details_id, inventory_bin_id, pallet_name, task_status, to_picked_qty, picked_qty, qty_unit, operation_time, operator_id, remark)
+        VALUES (#{id,jdbcType=BIGINT}, #{outboundDetailsId,jdbcType=BIGINT}, #{inventoryBinId,jdbcType=BIGINT}, #{palletName,jdbcType=VARCHAR}, #{taskStatus,jdbcType=BOOLEAN}, #{toPickedQty,jdbcType=DECIMAL}, #{pickedQty,jdbcType=DECIMAL}, #{qtyUnit,jdbcType=VARCHAR}, #{operationTime,jdbcType=TIMESTAMP}, #{operatorId,jdbcType=BIGINT}, #{remark,jdbcType=VARCHAR})
+    </insert>
+
+    <insert id="insertSelective" parameterType="org.example.wms.entity.OutboundPickingTask">
+        INSERT INTO outbound_picking_task
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">id,</if>
+            <if test="outboundDetailsId != null">outbound_details_id,</if>
+            <if test="inventoryBinId != null">inventory_bin_id,</if>
+            <if test="palletName != null">pallet_name,</if>
+            <if test="taskStatus != null">task_status,</if>
+            <if test="toPickedQty != null">to_picked_qty,</if>
+            <if test="pickedQty != null">picked_qty,</if>
+            <if test="qtyUnit != null">qty_unit,</if>
+            <if test="operationTime != null">operation_time,</if>
+            <if test="operatorId != null">operator_id,</if>
+            <if test="remark != null">remark,</if>
+        </trim>
+        <trim prefix="VALUES (" suffix=")" suffixOverrides=",">
+            <if test="id != null">#{id,jdbcType=BIGINT},</if>
+            <if test="outboundDetailsId != null">#{outboundDetailsId,jdbcType=BIGINT},</if>
+            <if test="inventoryBinId != null">#{inventoryBinId,jdbcType=BIGINT},</if>
+            <if test="palletName != null">#{palletName,jdbcType=VARCHAR},</if>
+            <if test="taskStatus != null">#{taskStatus,jdbcType=BOOLEAN},</if>
+            <if test="toPickedQty != null">#{toPickedQty,jdbcType=DECIMAL},</if>
+            <if test="pickedQty != null">#{pickedQty,jdbcType=DECIMAL},</if>
+            <if test="qtyUnit != null">#{qtyUnit,jdbcType=VARCHAR},</if>
+            <if test="operationTime != null">#{operationTime,jdbcType=TIMESTAMP},</if>
+            <if test="operatorId != null">#{operatorId,jdbcType=BIGINT},</if>
+            <if test="remark != null">#{remark,jdbcType=VARCHAR},</if>
+        </trim>
+    </insert>
+
+    <update id="updateByPrimaryKeySelective" parameterType="org.example.wms.entity.OutboundPickingTask">
+        UPDATE outbound_picking_task
+        <set>
+            <if test="outboundDetailsId != null">outbound_details_id = #{outboundDetailsId,jdbcType=BIGINT},</if>
+            <if test="inventoryBinId != null">inventory_bin_id = #{inventoryBinId,jdbcType=BIGINT},</if>
+            <if test="palletName != null">pallet_name = #{palletName,jdbcType=VARCHAR},</if>
+            <if test="taskStatus != null">task_status = #{taskStatus,jdbcType=BOOLEAN},</if>
+            <if test="toPickedQty != null">to_picked_qty = #{toPickedQty,jdbcType=DECIMAL},</if>
+            <if test="pickedQty != null">picked_qty = #{pickedQty,jdbcType=DECIMAL},</if>
+            <if test="qtyUnit != null">qty_unit = #{qtyUnit,jdbcType=VARCHAR},</if>
+            <if test="operationTime != null">operation_time = #{operationTime,jdbcType=TIMESTAMP},</if>
+            <if test="operatorId != null">operator_id = #{operatorId,jdbcType=BIGINT},</if>
+            <if test="remark != null">remark = #{remark,jdbcType=VARCHAR},</if>
+        </set>
+        WHERE id = #{id,jdbcType=BIGINT}
+    </update>
+
+    <update id="updateByPrimaryKey" parameterType="org.example.wms.entity.OutboundPickingTask">
+        UPDATE outbound_picking_task
+        SET outbound_details_id = #{outboundDetailsId,jdbcType=BIGINT},
+            inventory_bin_id = #{inventoryBinId,jdbcType=BIGINT},
+            pallet_name = #{palletName,jdbcType=VARCHAR},
+            task_status = #{taskStatus,jdbcType=BOOLEAN},
+            to_picked_qty = #{toPickedQty,jdbcType=DECIMAL},
+            picked_qty = #{pickedQty,jdbcType=DECIMAL},
+            qty_unit = #{qtyUnit,jdbcType=VARCHAR},
+            operation_time = #{operationTime,jdbcType=TIMESTAMP},
+            operator_id = #{operatorId,jdbcType=BIGINT},
+            remark = #{remark,jdbcType=VARCHAR}
+        WHERE id = #{id,jdbcType=BIGINT}
+    </update>
+
+    <select id="selectAll" resultMap="BaseResultMap">
+        SELECT <include refid="Base_Column_List"/>
+        FROM outbound_picking_task
+    </select>
+
+    <select id="selectByCondition" parameterType="org.example.wms.entity.OutboundPickingTask" resultMap="BaseResultMap">
+        SELECT <include refid="Base_Column_List"/>
+        FROM outbound_picking_task
+        <where>
+            <if test="id != null">AND id = #{id,jdbcType=BIGINT}</if>
+            <if test="outboundDetailsId != null">AND outbound_details_id = #{outboundDetailsId,jdbcType=BIGINT}</if>
+            <if test="inventoryBinId != null">AND inventory_bin_id = #{inventoryBinId,jdbcType=BIGINT}</if>
+            <if test="palletName != null and palletName != ''">AND pallet_name = #{palletName,jdbcType=VARCHAR}</if>
+            <if test="taskStatus != null">AND task_status = #{taskStatus,jdbcType=BOOLEAN}</if>
+            <if test="operatorId != null">AND operator_id = #{operatorId,jdbcType=BIGINT}</if>
+        </where>
+    </select>
+
+    <select id="selectByOutboundId" parameterType="java.lang.Long" resultMap="BaseResultMap">
+        SELECT t.*
+        FROM outbound_picking_task t
+        INNER JOIN outbound_details d ON t.outbound_details_id = d.id
+        WHERE d.outbound_id = #{outboundId,jdbcType=BIGINT}
+    </select>
+</mapper>

@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="org.example.wms.mapper.InventoryBinMapper">
+    <resultMap id="BaseResultMap" type="org.example.wms.entity.InventoryBin">
+        <id column="id" jdbcType="BIGINT" property="id"/>
+        <result column="bin_id" jdbcType="VARCHAR" property="binId"/>
+        <result column="batch_id" jdbcType="BIGINT" property="batchId"/>
+        <result column="product_status" jdbcType="VARCHAR" property="productStatus"/>
+        <result column="total_qty" jdbcType="DECIMAL" property="totalQty"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id, bin_id, batch_id, product_status, total_qty
+    </sql>
+
+    <insert id="insert" parameterType="org.example.wms.entity.InventoryBin">
+        INSERT INTO inventory_bin (id, bin_id, batch_id, product_status, total_qty)
+        VALUES (#{id,jdbcType=BIGINT}, #{binId,jdbcType=VARCHAR}, #{batchId,jdbcType=BIGINT}, 
+                #{productStatus,jdbcType=VARCHAR}, #{totalQty,jdbcType=DECIMAL})
+    </insert>
+
+    <insert id="insertSelective" parameterType="org.example.wms.entity.InventoryBin">
+        INSERT INTO inventory_bin
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">id,</if>
+            <if test="binId != null">bin_id,</if>
+            <if test="batchId != null">batch_id,</if>
+            <if test="productStatus != null">product_status,</if>
+            <if test="totalQty != null">total_qty,</if>
+        </trim>
+        <trim prefix="VALUES (" suffix=")" suffixOverrides=",">
+            <if test="id != null">#{id,jdbcType=BIGINT},</if>
+            <if test="binId != null">#{binId,jdbcType=VARCHAR},</if>
+            <if test="batchId != null">#{batchId,jdbcType=BIGINT},</if>
+            <if test="productStatus != null">#{productStatus,jdbcType=VARCHAR},</if>
+            <if test="totalQty != null">#{totalQty,jdbcType=DECIMAL},</if>
+        </trim>
+    </insert>
+
+    <select id="selectByPrimaryKey" parameterType="java.lang.Long" resultMap="BaseResultMap">
+        SELECT <include refid="Base_Column_List"/>
+        FROM inventory_bin
+        WHERE id = #{id,jdbcType=BIGINT}
+    </select>
+
+    <update id="updateByPrimaryKeySelective" parameterType="org.example.wms.entity.InventoryBin">
+        UPDATE inventory_bin
+        <set>
+            <if test="binId != null">bin_id = #{binId,jdbcType=VARCHAR},</if>
+            <if test="batchId != null">batch_id = #{batchId,jdbcType=BIGINT},</if>
+            <if test="productStatus != null">product_status = #{productStatus,jdbcType=VARCHAR},</if>
+            <if test="totalQty != null">total_qty = #{totalQty,jdbcType=DECIMAL},</if>
+        </set>
+        WHERE id = #{id,jdbcType=BIGINT}
+    </update>
+
+    <update id="updateByPrimaryKey" parameterType="org.example.wms.entity.InventoryBin">
+        UPDATE inventory_bin
+        SET bin_id = #{binId,jdbcType=VARCHAR},
+            batch_id = #{batchId,jdbcType=BIGINT},
+            product_status = #{productStatus,jdbcType=VARCHAR},
+            total_qty = #{totalQty,jdbcType=DECIMAL}
+        WHERE id = #{id,jdbcType=BIGINT}
+    </update>
+
+    <delete id="deleteByPrimaryKey" parameterType="java.lang.Long">
+        DELETE FROM inventory_bin
+        WHERE id = #{id,jdbcType=BIGINT}
+    </delete>
+
+    <select id="selectAll" resultMap="BaseResultMap">
+        SELECT <include refid="Base_Column_List"/>
+        FROM inventory_bin
+    </select>
+
+    <select id="selectByCondition" parameterType="org.example.wms.entity.InventoryBin" resultMap="BaseResultMap">
+        SELECT <include refid="Base_Column_List"/>
+        FROM inventory_bin
+        <where>
+            <if test="binId != null">AND bin_id = #{binId,jdbcType=VARCHAR}</if>
+            <if test="batchId != null">AND batch_id = #{batchId,jdbcType=BIGINT}</if>
+            <if test="productStatus != null">AND product_status = #{productStatus,jdbcType=VARCHAR}</if>
+            <if test="totalQty != null">AND total_qty = #{totalQty,jdbcType=DECIMAL}</if>
+        </where>
+    </select>
+
+    <select id="selectByBinId" parameterType="java.lang.String" resultMap="BaseResultMap">
+        SELECT <include refid="Base_Column_List"/>
+        FROM inventory_bin
+        WHERE bin_id = #{binId,jdbcType=VARCHAR}
+    </select>
+
+    <select id="selectByBatchId" parameterType="java.lang.Long" resultMap="BaseResultMap">
+        SELECT <include refid="Base_Column_List"/>
+        FROM inventory_bin
+        WHERE batch_id = #{batchId,jdbcType=BIGINT}
+    </select>
+
+    <select id="selectByBinIdAndBatchId" resultMap="BaseResultMap">
+        SELECT <include refid="Base_Column_List"/>
+        FROM inventory_bin
+        WHERE bin_id = #{binId,jdbcType=VARCHAR} AND batch_id = #{batchId,jdbcType=BIGINT}
+    </select>
+
+    <select id="selectBySkuId" parameterType="java.lang.Long" resultMap="BaseResultMap">
+        SELECT ib.id, ib.bin_id, ib.batch_id, ib.product_status, ib.total_qty
+        FROM inventory_bin ib
+        INNER JOIN inventory_batch ibatch ON ib.batch_id = ibatch.id
+        WHERE ibatch.sku_id = #{skuId,jdbcType=BIGINT}
+    </select>
+</mapper>

@@ -1,0 +1,207 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="org.example.wms.mapper.WarehouseRackMapper">
+  <resultMap id="BaseResultMap" type="org.example.wms.entity.WarehouseRack">
+    <id column="id" jdbcType="BIGINT" property="id" />
+    <result column="rack_name" jdbcType="VARCHAR" property="rackName" />
+    <result column="warehouse_id" jdbcType="BIGINT" property="warehouseId" />
+    <result column="zone_id" jdbcType="BIGINT" property="zoneId" />
+    <result column="length" jdbcType="DECIMAL" property="length" />
+    <result column="width" jdbcType="DECIMAL" property="width" />
+    <result column="rack_type" jdbcType="VARCHAR" property="rackType" />
+    <result column="is_double" jdbcType="BOOLEAN" property="isDouble" />
+    <result column="position_in_double" jdbcType="VARCHAR" property="positionInDouble" />
+    <result column="related_rack" jdbcType="BIGINT" property="relatedRack" />
+    <result column="is_enabled" jdbcType="BOOLEAN" property="isEnabled" />
+  </resultMap>
+  <sql id="Base_Column_List">
+    id, rack_name, warehouse_id, zone_id, length, width, rack_type, is_double, position_in_double, related_rack
+  </sql>
+  <select id="selectByPrimaryKey" parameterType="java.lang.Long" resultMap="BaseResultMap">
+    select 
+    <include refid="Base_Column_List" />
+    from warehouse_rack
+    where id = #{id,jdbcType=BIGINT}
+  </select>
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.Long">
+    delete from warehouse_rack
+    where id = #{id,jdbcType=BIGINT}
+  </delete>
+  <insert id="insert" parameterType="org.example.wms.entity.WarehouseRack">
+    insert into warehouse_rack (id, rack_name, warehouse_id, 
+      zone_id, length, width, 
+      rack_type, is_double, position_in_double, 
+      related_rack)
+    values (#{id,jdbcType=BIGINT}, #{rackName,jdbcType=VARCHAR}, #{warehouseId,jdbcType=BIGINT}, 
+      #{zoneId,jdbcType=BIGINT}, #{length,jdbcType=DECIMAL}, #{width,jdbcType=DECIMAL}, 
+      #{rackType,jdbcType=VARCHAR}, #{isDouble,jdbcType=BOOLEAN}, #{positionInDouble,jdbcType=VARCHAR}, 
+      #{relatedRack,jdbcType=BIGINT})
+  </insert>
+  <insert id="insertSelective" parameterType="org.example.wms.entity.WarehouseRack">
+    insert into warehouse_rack
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        id,
+      </if>
+      <if test="rackName != null">
+        rack_name,
+      </if>
+      <if test="warehouseId != null">
+        warehouse_id,
+      </if>
+      <if test="zoneId != null">
+        zone_id,
+      </if>
+      <if test="length != null">
+        length,
+      </if>
+      <if test="width != null">
+        width,
+      </if>
+      <if test="rackType != null">
+        rack_type,
+      </if>
+      <if test="isDouble != null">
+        is_double,
+      </if>
+      <if test="positionInDouble != null">
+        position_in_double,
+      </if>
+      <if test="relatedRack != null">
+        related_rack,
+      </if>
+      <!-- <if test="isEnabled != null">
+        is_enabled,
+      </if> -->
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        #{id,jdbcType=BIGINT},
+      </if>
+      <if test="rackName != null">
+        #{rackName,jdbcType=VARCHAR},
+      </if>
+      <if test="warehouseId != null">
+        #{warehouseId,jdbcType=BIGINT},
+      </if>
+      <if test="zoneId != null">
+        #{zoneId,jdbcType=BIGINT},
+      </if>
+      <if test="length != null">
+        #{length,jdbcType=DECIMAL},
+      </if>
+      <if test="width != null">
+        #{width,jdbcType=DECIMAL},
+      </if>
+      <if test="rackType != null">
+        #{rackType,jdbcType=VARCHAR},
+      </if>
+      <if test="isDouble != null">
+        #{isDouble,jdbcType=BOOLEAN},
+      </if>
+      <if test="positionInDouble != null">
+        #{positionInDouble,jdbcType=VARCHAR},
+      </if>
+      <if test="relatedRack != null">
+        #{relatedRack,jdbcType=BIGINT},
+      </if>
+      <!-- <if test="isEnabled != null">
+        #{isEnabled,jdbcType=BOOLEAN},
+      </if> -->
+    </trim>
+  </insert>
+  <update id="updateByPrimaryKeySelective" parameterType="org.example.wms.entity.WarehouseRack">
+    update warehouse_rack
+    <set>
+      <if test="rackName != null">
+        rack_name = #{rackName,jdbcType=VARCHAR},
+      </if>
+      <if test="warehouseId != null">
+        warehouse_id = #{warehouseId,jdbcType=BIGINT},
+      </if>
+      <if test="zoneId != null">
+        zone_id = #{zoneId,jdbcType=BIGINT},
+      </if>
+      <if test="length != null">
+        length = #{length,jdbcType=DECIMAL},
+      </if>
+      <if test="width != null">
+        width = #{width,jdbcType=DECIMAL},
+      </if>
+      <if test="rackType != null">
+        rack_type = #{rackType,jdbcType=VARCHAR},
+      </if>
+      <if test="isDouble != null">
+        is_double = #{isDouble,jdbcType=BOOLEAN},
+      </if>
+      <if test="positionInDouble != null">
+        position_in_double = #{positionInDouble,jdbcType=VARCHAR},
+      </if>
+      <if test="relatedRack != null">
+        related_rack = #{relatedRack,jdbcType=BIGINT},
+      </if>
+      <!-- <if test="isEnabled != null">
+        is_enabled = #{isEnabled,jdbcType=BOOLEAN},
+      </if> -->
+    </set>
+    where id = #{id,jdbcType=BIGINT}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="org.example.wms.entity.WarehouseRack">
+    update warehouse_rack
+    set rack_name = #{rackName,jdbcType=VARCHAR},
+      warehouse_id = #{warehouseId,jdbcType=BIGINT},
+      zone_id = #{zoneId,jdbcType=BIGINT},
+      length = #{length,jdbcType=DECIMAL},
+      width = #{width,jdbcType=DECIMAL},
+      rack_type = #{rackType,jdbcType=VARCHAR},
+      is_double = #{isDouble,jdbcType=BOOLEAN},
+      position_in_double = #{positionInDouble,jdbcType=VARCHAR},
+      related_rack = #{relatedRack,jdbcType=BIGINT}
+    where id = #{id,jdbcType=BIGINT}
+  </update>
+  <select id="selectAll" resultMap="BaseResultMap">
+    select 
+    <include refid="Base_Column_List" />
+    from warehouse_rack
+  </select>
+  <select id="selectByCondition" parameterType="org.example.wms.entity.WarehouseRack" resultMap="BaseResultMap">
+    select 
+    <include refid="Base_Column_List" />
+    from warehouse_rack
+    <where>
+      <if test="warehouseId != null">
+        and warehouse_id = #{warehouseId}
+      </if>
+      <if test="zoneId != null">
+        and zone_id = #{zoneId}
+      </if>
+      <if test="rackName != null and rackName != ''">
+        and rack_name like concat('%', #{rackName}, '%')
+      </if>
+      <if test="rackType != null and rackType != ''">
+        and rack_type = #{rackType}
+      </if>
+      <if test="isDouble != null">
+        and is_double = #{isDouble}
+      </if>
+    </where>
+  </select>
+  <select id="selectByWarehouseId" parameterType="java.lang.Long" resultMap="BaseResultMap">
+    select 
+    <include refid="Base_Column_List" />
+    from warehouse_rack
+    where warehouse_id = #{warehouseId,jdbcType=BIGINT}
+  </select>
+  <select id="selectByZoneId" parameterType="java.lang.Long" resultMap="BaseResultMap">
+    select 
+    <include refid="Base_Column_List" />
+    from warehouse_rack
+    where zone_id = #{zoneId,jdbcType=BIGINT}
+  </select>
+  <select id="selectByRelatedRack" parameterType="java.lang.Long" resultMap="BaseResultMap">
+    select 
+    <include refid="Base_Column_List" />
+    from warehouse_rack
+    where related_rack = #{relatedRack,jdbcType=BIGINT}
+  </select>
+</mapper>

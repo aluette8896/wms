@@ -1,0 +1,201 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="org.example.wms.mapper.InboundDetailsMapper">
+  <resultMap id="BaseResultMap" type="org.example.wms.entity.InboundDetails">
+    <id column="id" jdbcType="BIGINT" property="id" />
+    <result column="inbound_id" jdbcType="BIGINT" property="inboundId" />
+    <result column="sku_id" jdbcType="BIGINT" property="skuId" />
+    <result column="batch_no" jdbcType="VARCHAR" property="batchNo" />
+    <result column="production_date" jdbcType="DATE" property="productionDate" />
+    <result column="product_status" jdbcType="VARCHAR" property="productStatus" />
+    <result column="storage_unit" jdbcType="VARCHAR" property="storageUnit" />
+    <result column="to_received_qty" jdbcType="DECIMAL" property="toReceivedQty" />
+    <result column="received_qty" jdbcType="DECIMAL" property="receivedQty" />
+    <result column="weight_unit" jdbcType="VARCHAR" property="weightUnit" />
+    <result column="total_weight" jdbcType="DECIMAL" property="totalWeight" />
+    <result column="pallet_count" jdbcType="INTEGER" property="palletCount" />
+  </resultMap>
+  <sql id="Base_Column_List">
+    id, inbound_id, sku_id, batch_no, production_date, product_status, storage_unit, to_received_qty, received_qty, weight_unit, total_weight, pallet_count
+  </sql>
+  <select id="selectByPrimaryKey" parameterType="java.lang.Long" resultMap="BaseResultMap">
+    select 
+    <include refid="Base_Column_List" />
+    from inbound_details
+    where id = #{id,jdbcType=BIGINT}
+  </select>
+  <select id="selectByInboundId" parameterType="java.lang.Long" resultMap="BaseResultMap">
+    select 
+    <include refid="Base_Column_List" />
+    from inbound_details
+    where inbound_id = #{inboundId,jdbcType=BIGINT}
+  </select>
+  <select id="selectByCondition" parameterType="org.example.wms.entity.InboundDetails" resultMap="BaseResultMap">
+    select 
+    <include refid="Base_Column_List" />
+    from inbound_details
+    <where>
+      <if test="inboundId != null">
+        and inbound_id = #{inboundId,jdbcType=BIGINT}
+      </if>
+      <if test="skuId != null">
+        and sku_id = #{skuId,jdbcType=BIGINT}
+      </if>
+      <if test="batchNo != null and batchNo != ''">
+        and batch_no = #{batchNo,jdbcType=VARCHAR}
+      </if>
+    </where>
+  </select>
+  <select id="selectAll" resultMap="BaseResultMap">
+    select 
+    <include refid="Base_Column_List" />
+    from inbound_details
+  </select>
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.Long">
+    delete from inbound_details
+    where id = #{id,jdbcType=BIGINT}
+  </delete>
+  <insert id="insert" parameterType="org.example.wms.entity.InboundDetails">
+    insert into inbound_details (id, inbound_id, sku_id, 
+      batch_no, production_date, product_status, 
+      storage_unit, to_received_qty, received_qty, 
+      weight_unit, total_weight, pallet_count)
+    values (#{id,jdbcType=BIGINT}, #{inboundId,jdbcType=BIGINT}, #{skuId,jdbcType=BIGINT}, 
+      #{batchNo,jdbcType=VARCHAR}, #{productionDate,jdbcType=DATE}, #{productStatus,jdbcType=VARCHAR}, 
+      #{storageUnit,jdbcType=VARCHAR}, #{toReceivedQty,jdbcType=DECIMAL}, #{receivedQty,jdbcType=DECIMAL}, 
+      #{weightUnit,jdbcType=VARCHAR}, #{totalWeight,jdbcType=DECIMAL}, #{palletCount,jdbcType=INTEGER})
+  </insert>
+  <insert id="insertSelective" parameterType="org.example.wms.entity.InboundDetails">
+    insert into inbound_details
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        id,
+      </if>
+      <if test="inboundId != null">
+        inbound_id,
+      </if>
+      <if test="skuId != null">
+        sku_id,
+      </if>
+      <if test="batchNo != null">
+        batch_no,
+      </if>
+      <if test="productionDate != null">
+        production_date,
+      </if>
+      <if test="productStatus != null">
+        product_status,
+      </if>
+      <if test="storageUnit != null">
+        storage_unit,
+      </if>
+      <if test="toReceivedQty != null">
+        to_received_qty,
+      </if>
+      <if test="receivedQty != null">
+        received_qty,
+      </if>
+      <if test="weightUnit != null">
+        weight_unit,
+      </if>
+      <if test="totalWeight != null">
+        total_weight,
+      </if>
+      <if test="palletCount != null">
+        pallet_count,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        #{id,jdbcType=BIGINT},
+      </if>
+      <if test="inboundId != null">
+        #{inboundId,jdbcType=BIGINT},
+      </if>
+      <if test="skuId != null">
+        #{skuId,jdbcType=BIGINT},
+      </if>
+      <if test="batchNo != null">
+        #{batchNo,jdbcType=VARCHAR},
+      </if>
+      <if test="productionDate != null">
+        #{productionDate,jdbcType=DATE},
+      </if>
+      <if test="productStatus != null">
+        #{productStatus,jdbcType=VARCHAR},
+      </if>
+      <if test="storageUnit != null">
+        #{storageUnit,jdbcType=VARCHAR},
+      </if>
+      <if test="toReceivedQty != null">
+        #{toReceivedQty,jdbcType=DECIMAL},
+      </if>
+      <if test="receivedQty != null">
+        #{receivedQty,jdbcType=DECIMAL},
+      </if>
+      <if test="weightUnit != null">
+        #{weightUnit,jdbcType=VARCHAR},
+      </if>
+      <if test="totalWeight != null">
+        #{totalWeight,jdbcType=DECIMAL},
+      </if>
+      <if test="palletCount != null">
+        #{palletCount,jdbcType=INTEGER},
+      </if>
+    </trim>
+  </insert>
+  <update id="updateByPrimaryKeySelective" parameterType="org.example.wms.entity.InboundDetails">
+    update inbound_details
+    <set>
+      <if test="inboundId != null">
+        inbound_id = #{inboundId,jdbcType=BIGINT},
+      </if>
+      <if test="skuId != null">
+        sku_id = #{skuId,jdbcType=BIGINT},
+      </if>
+      <if test="batchNo != null">
+        batch_no = #{batchNo,jdbcType=VARCHAR},
+      </if>
+      <if test="productionDate != null">
+        production_date = #{productionDate,jdbcType=DATE},
+      </if>
+      <if test="productStatus != null">
+        product_status = #{productStatus,jdbcType=VARCHAR},
+      </if>
+      <if test="storageUnit != null">
+        storage_unit = #{storageUnit,jdbcType=VARCHAR},
+      </if>
+      <if test="toReceivedQty != null">
+        to_received_qty = #{toReceivedQty,jdbcType=DECIMAL},
+      </if>
+      <if test="receivedQty != null">
+        received_qty = #{receivedQty,jdbcType=DECIMAL},
+      </if>
+      <if test="weightUnit != null">
+        weight_unit = #{weightUnit,jdbcType=VARCHAR},
+      </if>
+      <if test="totalWeight != null">
+        total_weight = #{totalWeight,jdbcType=DECIMAL},
+      </if>
+      <if test="palletCount != null">
+        pallet_count = #{palletCount,jdbcType=INTEGER},
+      </if>
+    </set>
+    where id = #{id,jdbcType=BIGINT}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="org.example.wms.entity.InboundDetails">
+    update inbound_details
+    set inbound_id = #{inboundId,jdbcType=BIGINT},
+      sku_id = #{skuId,jdbcType=BIGINT},
+      batch_no = #{batchNo,jdbcType=VARCHAR},
+      production_date = #{productionDate,jdbcType=DATE},
+      product_status = #{productStatus,jdbcType=VARCHAR},
+      storage_unit = #{storageUnit,jdbcType=VARCHAR},
+      to_received_qty = #{toReceivedQty,jdbcType=DECIMAL},
+      received_qty = #{receivedQty,jdbcType=DECIMAL},
+      weight_unit = #{weightUnit,jdbcType=VARCHAR},
+      total_weight = #{totalWeight,jdbcType=DECIMAL},
+      pallet_count = #{palletCount,jdbcType=INTEGER}
+    where id = #{id,jdbcType=BIGINT}
+  </update>
+</mapper>

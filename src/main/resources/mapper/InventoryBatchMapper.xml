@@ -1,0 +1,159 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="org.example.wms.mapper.InventoryBatchMapper">
+    <resultMap id="BaseResultMap" type="org.example.wms.entity.InventoryBatch">
+        <id column="id" jdbcType="BIGINT" property="id"/>
+        <result column="warehouse_id" jdbcType="BIGINT" property="warehouseId"/>
+        <result column="sku_id" jdbcType="BIGINT" property="skuId"/>
+        <result column="batch_no" jdbcType="VARCHAR" property="batchNo"/>
+        <result column="total_qty" jdbcType="DECIMAL" property="totalQty"/>
+        <result column="available_qty" jdbcType="DECIMAL" property="availableQty"/>
+        <result column="frozen_qty" jdbcType="DECIMAL" property="frozenQty"/>
+        <result column="fda_hold" jdbcType="BOOLEAN" property="fdaHold"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id, warehouse_id, sku_id, batch_no, total_qty, available_qty, frozen_qty, fda_hold
+    </sql>
+
+    <insert id="insert" parameterType="org.example.wms.entity.InventoryBatch">
+        INSERT INTO inventory_batch (id, warehouse_id, sku_id, batch_no, total_qty, available_qty, frozen_qty, fda_hold)
+        VALUES (#{id,jdbcType=BIGINT}, #{warehouseId,jdbcType=BIGINT}, #{skuId,jdbcType=BIGINT}, 
+                #{batchNo,jdbcType=VARCHAR}, #{totalQty,jdbcType=DECIMAL}, #{availableQty,jdbcType=DECIMAL}, 
+                #{frozenQty,jdbcType=DECIMAL}, #{fdaHold,jdbcType=BOOLEAN})
+    </insert>
+
+    <insert id="insertSelective" parameterType="org.example.wms.entity.InventoryBatch">
+        INSERT INTO inventory_batch
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">id,</if>
+            <if test="warehouseId != null">warehouse_id,</if>
+            <if test="skuId != null">sku_id,</if>
+            <if test="batchNo != null">batch_no,</if>
+            <if test="totalQty != null">total_qty,</if>
+            <if test="availableQty != null">available_qty,</if>
+            <if test="frozenQty != null">frozen_qty,</if>
+            <if test="fdaHold != null">fda_hold,</if>
+        </trim>
+        <trim prefix="VALUES (" suffix=")" suffixOverrides=",">
+            <if test="id != null">#{id,jdbcType=BIGINT},</if>
+            <if test="warehouseId != null">#{warehouseId,jdbcType=BIGINT},</if>
+            <if test="skuId != null">#{skuId,jdbcType=BIGINT},</if>
+            <if test="batchNo != null">#{batchNo,jdbcType=VARCHAR},</if>
+            <if test="totalQty != null">#{totalQty,jdbcType=DECIMAL},</if>
+            <if test="availableQty != null">#{availableQty,jdbcType=DECIMAL},</if>
+            <if test="frozenQty != null">#{frozenQty,jdbcType=DECIMAL},</if>
+            <if test="fdaHold != null">#{fdaHold,jdbcType=BOOLEAN},</if>
+        </trim>
+    </insert>
+
+    <select id="selectByPrimaryKey" parameterType="java.lang.Long" resultMap="BaseResultMap">
+        SELECT <include refid="Base_Column_List"/>
+        FROM inventory_batch
+        WHERE id = #{id,jdbcType=BIGINT}
+    </select>
+
+    <select id="selectByBatchNo" parameterType="java.lang.String" resultMap="BaseResultMap">
+        SELECT <include refid="Base_Column_List"/>
+        FROM inventory_batch
+        WHERE batch_no = #{batchNo,jdbcType=VARCHAR}
+    </select>
+
+    <update id="updateByPrimaryKeySelective" parameterType="org.example.wms.entity.InventoryBatch">
+        UPDATE inventory_batch
+        <set>
+            <if test="warehouseId != null">warehouse_id = #{warehouseId,jdbcType=BIGINT},</if>
+            <if test="skuId != null">sku_id = #{skuId,jdbcType=BIGINT},</if>
+            <if test="batchNo != null">batch_no = #{batchNo,jdbcType=VARCHAR},</if>
+            <if test="totalQty != null">total_qty = #{totalQty,jdbcType=DECIMAL},</if>
+            <if test="availableQty != null">available_qty = #{availableQty,jdbcType=DECIMAL},</if>
+            <if test="frozenQty != null">frozen_qty = #{frozenQty,jdbcType=DECIMAL},</if>
+            <if test="fdaHold != null">fda_hold = #{fdaHold,jdbcType=BOOLEAN},</if>
+        </set>
+        WHERE id = #{id,jdbcType=BIGINT}
+    </update>
+
+    <update id="updateByPrimaryKey" parameterType="org.example.wms.entity.InventoryBatch">
+        UPDATE inventory_batch
+        SET warehouse_id = #{warehouseId,jdbcType=BIGINT},
+            sku_id = #{skuId,jdbcType=BIGINT},
+            batch_no = #{batchNo,jdbcType=VARCHAR},
+            total_qty = #{totalQty,jdbcType=DECIMAL},
+            available_qty = #{availableQty,jdbcType=DECIMAL},
+            frozen_qty = #{frozenQty,jdbcType=DECIMAL},
+            fda_hold = #{fdaHold,jdbcType=BOOLEAN}
+        WHERE id = #{id,jdbcType=BIGINT}
+    </update>
+
+    <delete id="deleteByPrimaryKey" parameterType="java.lang.Long">
+        DELETE FROM inventory_batch
+        WHERE id = #{id,jdbcType=BIGINT}
+    </delete>
+
+    <select id="selectAll" resultMap="BaseResultMap">
+        SELECT <include refid="Base_Column_List"/>
+        FROM inventory_batch
+    </select>
+
+    <select id="selectByCondition" parameterType="org.example.wms.entity.InventoryBatch" resultMap="BaseResultMap">
+        SELECT <include refid="Base_Column_List"/>
+        FROM inventory_batch
+        <where>
+            <if test="warehouseId != null">AND warehouse_id = #{warehouseId,jdbcType=BIGINT}</if>
+            <if test="skuId != null">AND sku_id = #{skuId,jdbcType=BIGINT}</if>
+            <if test="batchNo != null">AND batch_no = #{batchNo,jdbcType=VARCHAR}</if>
+            <if test="fdaHold != null">AND fda_hold = #{fdaHold,jdbcType=BOOLEAN}</if>
+        </where>
+    </select>
+
+    <select id="selectByWarehouseId" parameterType="java.lang.Long" resultMap="BaseResultMap">
+        SELECT <include refid="Base_Column_List"/>
+        FROM inventory_batch
+        WHERE warehouse_id = #{warehouseId,jdbcType=BIGINT}
+    </select>
+
+    <select id="selectBySkuId" parameterType="java.lang.Long" resultMap="BaseResultMap">
+        SELECT <include refid="Base_Column_List"/>
+        FROM inventory_batch
+        WHERE sku_id = #{skuId,jdbcType=BIGINT}
+    </select>
+
+    <select id="selectByWarehouseAndSkuAndBatch" resultMap="BaseResultMap">
+        SELECT <include refid="Base_Column_List"/>
+        FROM inventory_batch
+        WHERE warehouse_id = #{warehouseId,jdbcType=BIGINT}
+          AND sku_id = #{skuId,jdbcType=BIGINT}
+          AND batch_no = #{batchNo,jdbcType=VARCHAR}
+    </select>
+
+    <resultMap id="VOResultMap" type="org.example.wms.vo.InventoryBatchVO">
+        <id column="id" jdbcType="BIGINT" property="id"/>
+        <result column="warehouse_id" jdbcType="BIGINT" property="warehouseId"/>
+        <result column="warehouse_name" jdbcType="VARCHAR" property="warehouseName"/>
+        <result column="sku_id" jdbcType="BIGINT" property="skuId"/>
+        <result column="sku_code" jdbcType="VARCHAR" property="skuCode"/>
+        <result column="sku_name" jdbcType="VARCHAR" property="skuName"/>
+        <result column="batch_no" jdbcType="VARCHAR" property="batchNo"/>
+        <result column="total_qty" jdbcType="DECIMAL" property="totalQty"/>
+        <result column="available_qty" jdbcType="DECIMAL" property="availableQty"/>
+        <result column="frozen_qty" jdbcType="DECIMAL" property="frozenQty"/>
+    </resultMap>
+
+    <select id="selectAllWithDetails" resultMap="VOResultMap">
+        SELECT 
+            ib.id,
+            ib.warehouse_id,
+            w.warehouse_name,
+            ib.sku_id,
+            s.sku_code,
+            s.prod_name_chn as sku_name,
+            ib.batch_no,
+            ib.total_qty,
+            ib.available_qty,
+            ib.frozen_qty
+        FROM inventory_batch ib
+        LEFT JOIN warehouse w ON ib.warehouse_id = w.id
+        LEFT JOIN prod_sku s ON ib.sku_id = s.id
+        ORDER BY ib.id DESC
+    </select>
+</mapper>

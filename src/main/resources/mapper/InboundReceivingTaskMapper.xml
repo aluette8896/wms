@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="org.example.wms.mapper.InboundReceivingTaskMapper">
+    <resultMap id="BaseResultMap" type="org.example.wms.entity.InboundReceivingTask">
+        <id column="id" jdbcType="BIGINT" property="id"/>
+        <result column="inbound_details_id" jdbcType="BIGINT" property="inboundDetailsId"/>
+        <result column="pallet_name" jdbcType="VARCHAR" property="palletName"/>
+        <result column="to_received_qty" jdbcType="DECIMAL" property="toReceivedQty"/>
+        <result column="received_qty" jdbcType="DECIMAL" property="receivedQty"/>
+        <result column="task_status" jdbcType="TINYINT" property="taskStatus"/>
+        <result column="bin_id" jdbcType="BIGINT" property="binId"/>
+        <result column="operator_id" jdbcType="BIGINT" property="operatorId"/>
+        <result column="operation_time" jdbcType="TIMESTAMP" property="operationTime"/>
+        <result column="remark" jdbcType="VARCHAR" property="remark"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id, inbound_details_id, pallet_name, to_received_qty, received_qty, task_status, bin_id, operator_id, operation_time, remark
+    </sql>
+
+    <select id="selectByPrimaryKey" parameterType="java.lang.Long" resultMap="BaseResultMap">
+        SELECT <include refid="Base_Column_List"/>
+        FROM inbound_receiving_task
+        WHERE id = #{id,jdbcType=BIGINT}
+    </select>
+
+    <delete id="deleteByPrimaryKey" parameterType="java.lang.Long">
+        DELETE FROM inbound_receiving_task
+        WHERE id = #{id,jdbcType=BIGINT}
+    </delete>
+
+    <insert id="insert" parameterType="org.example.wms.entity.InboundReceivingTask">
+        INSERT INTO inbound_receiving_task (id, inbound_details_id, pallet_name, to_received_qty, received_qty, task_status, bin_id, operator_id, operation_time, remark)
+        VALUES (#{id,jdbcType=BIGINT}, #{inboundDetailsId,jdbcType=BIGINT}, #{palletName,jdbcType=VARCHAR}, #{toReceivedQty,jdbcType=DECIMAL}, #{receivedQty,jdbcType=DECIMAL}, #{taskStatus,jdbcType=TINYINT}, #{binId,jdbcType=BIGINT}, #{operatorId,jdbcType=BIGINT}, #{operationTime,jdbcType=TIMESTAMP}, #{remark,jdbcType=VARCHAR})
+    </insert>
+
+    <insert id="insertSelective" parameterType="org.example.wms.entity.InboundReceivingTask">
+        INSERT INTO inbound_receiving_task
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">id,</if>
+            <if test="inboundDetailsId != null">inbound_details_id,</if>
+            <if test="palletName != null">pallet_name,</if>
+            <if test="toReceivedQty != null">to_received_qty,</if>
+            <if test="receivedQty != null">received_qty,</if>
+            <if test="taskStatus != null">task_status,</if>
+            <if test="binId != null">bin_id,</if>
+            <if test="operatorId != null">operator_id,</if>
+            <if test="operationTime != null">operation_time,</if>
+            <if test="remark != null">remark,</if>
+        </trim>
+        <trim prefix="VALUES (" suffix=")" suffixOverrides=",">
+            <if test="id != null">#{id,jdbcType=BIGINT},</if>
+            <if test="inboundDetailsId != null">#{inboundDetailsId,jdbcType=BIGINT},</if>
+            <if test="palletName != null">#{palletName,jdbcType=VARCHAR},</if>
+            <if test="toReceivedQty != null">#{toReceivedQty,jdbcType=DECIMAL},</if>
+            <if test="receivedQty != null">#{receivedQty,jdbcType=DECIMAL},</if>
+            <if test="taskStatus != null">#{taskStatus,jdbcType=TINYINT},</if>
+            <if test="binId != null">#{binId,jdbcType=BIGINT},</if>
+            <if test="operatorId != null">#{operatorId,jdbcType=BIGINT},</if>
+            <if test="operationTime != null">#{operationTime,jdbcType=TIMESTAMP},</if>
+            <if test="remark != null">#{remark,jdbcType=VARCHAR},</if>
+        </trim>
+    </insert>
+
+    <update id="updateByPrimaryKeySelective" parameterType="org.example.wms.entity.InboundReceivingTask">
+        UPDATE inbound_receiving_task
+        <set>
+            <if test="inboundDetailsId != null">inbound_details_id = #{inboundDetailsId,jdbcType=BIGINT},</if>
+            <if test="palletName != null">pallet_name = #{palletName,jdbcType=VARCHAR},</if>
+            <if test="toReceivedQty != null">to_received_qty = #{toReceivedQty,jdbcType=DECIMAL},</if>
+            <if test="receivedQty != null">received_qty = #{receivedQty,jdbcType=DECIMAL},</if>
+            <if test="taskStatus != null">task_status = #{taskStatus,jdbcType=TINYINT},</if>
+            <if test="binId != null">bin_id = #{binId,jdbcType=BIGINT},</if>
+            <if test="operatorId != null">operator_id = #{operatorId,jdbcType=BIGINT},</if>
+            <if test="operationTime != null">operation_time = #{operationTime,jdbcType=TIMESTAMP},</if>
+            <if test="remark != null">remark = #{remark,jdbcType=VARCHAR},</if>
+        </set>
+        WHERE id = #{id,jdbcType=BIGINT}
+    </update>
+
+    <update id="updateByPrimaryKey" parameterType="org.example.wms.entity.InboundReceivingTask">
+        UPDATE inbound_receiving_task
+        SET inbound_details_id = #{inboundDetailsId,jdbcType=BIGINT},
+            pallet_name = #{palletName,jdbcType=VARCHAR},
+            to_received_qty = #{toReceivedQty,jdbcType=DECIMAL},
+            received_qty = #{receivedQty,jdbcType=DECIMAL},
+            task_status = #{taskStatus,jdbcType=TINYINT},
+            bin_id = #{binId,jdbcType=BIGINT},
+            operator_id = #{operatorId,jdbcType=BIGINT},
+            operation_time = #{operationTime,jdbcType=TIMESTAMP},
+            remark = #{remark,jdbcType=VARCHAR}
+        WHERE id = #{id,jdbcType=BIGINT}
+    </update>
+
+    <select id="selectAll" resultMap="BaseResultMap">
+        SELECT <include refid="Base_Column_List"/>
+        FROM inbound_receiving_task
+    </select>
+
+    <select id="selectByCondition" parameterType="org.example.wms.entity.InboundReceivingTask" resultMap="BaseResultMap">
+        SELECT <include refid="Base_Column_List"/>
+        FROM inbound_receiving_task
+        <where>
+            <if test="id != null">AND id = #{id,jdbcType=BIGINT}</if>
+            <if test="inboundDetailsId != null">AND inbound_details_id = #{inboundDetailsId,jdbcType=BIGINT}</if>
+            <if test="palletName != null and palletName != ''">AND pallet_name = #{palletName,jdbcType=VARCHAR}</if>
+            <if test="taskStatus != null">AND task_status = #{taskStatus,jdbcType=TINYINT}</if>
+            <if test="binId != null">AND bin_id = #{binId,jdbcType=BIGINT}</if>
+            <if test="operatorId != null">AND operator_id = #{operatorId,jdbcType=BIGINT}</if>
+        </where>
+    </select>
+
+    <select id="selectByInboundId" parameterType="java.lang.Long" resultMap="BaseResultMap">
+        SELECT t.*
+        FROM inbound_receiving_task t
+        INNER JOIN inbound_details d ON t.inbound_details_id = d.id
+        WHERE d.inbound_id = #{inboundId,jdbcType=BIGINT}
+    </select>
+
+    <select id="selectAllWithDetails" resultType="org.example.wms.vo.InboundReceivingTaskVO">
+        SELECT
+            t.id,
+            i.inbound_no AS inboundOrderNo,
+            w.warehouse_name AS warehouseName,
+            s.prod_name_chn AS productName,
+            s.sku_code AS skuCode,
+            'TRAY' AS receivingMethod,
+            t.received_qty AS actualQuantity,
+            t.to_received_qty AS plannedQuantity,
+            d.total_weight AS totalWeight,
+            CASE t.task_status
+                WHEN 0 THEN 'PENDING'
+                WHEN 1 THEN 'COMPLETED'
+                WHEN 2 THEN 'CANCELLED'
+                ELSE 'UNKNOWN'
+            END AS status
+        FROM inbound_receiving_task t
+        LEFT JOIN inbound_details d ON t.inbound_details_id = d.id
+        LEFT JOIN inbound i ON d.inbound_id = i.id
+        LEFT JOIN warehouse w ON i.warehouse_id = w.id
+        LEFT JOIN prod_sku s ON d.sku_id = s.id
+        ORDER BY t.operation_time DESC
+    </select>
+</mapper>

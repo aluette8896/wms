@@ -1,0 +1,255 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="org.example.wms.mapper.SysUserMapper">
+  <resultMap id="BaseResultMap" type="org.example.wms.entity.SysUser">
+    <id column="user_id" jdbcType="BIGINT" property="userId" />
+    <result column="family_name" jdbcType="VARCHAR" property="familyName" />
+    <result column="given_name" jdbcType="VARCHAR" property="givenName" />
+    <result column="nick_name" jdbcType="VARCHAR" property="nickName" />
+    <result column="password" jdbcType="VARCHAR" property="password" />
+    <result column="email" jdbcType="VARCHAR" property="email" />
+    <result column="phonenumber" jdbcType="VARCHAR" property="phonenumber" />
+    <result column="status" jdbcType="VARCHAR" property="status" />
+    <result column="create_by" jdbcType="VARCHAR" property="createBy" />
+    <result column="create_time" jdbcType="TIMESTAMP" property="createTime" />
+    <result column="update_by" jdbcType="VARCHAR" property="updateBy" />
+    <result column="update_time" jdbcType="TIMESTAMP" property="updateTime" />
+  </resultMap>
+  <sql id="Base_Column_List">
+    user_id, family_name, given_name, nick_name, password, email, phonenumber, status, create_by, 
+    create_time, update_by, update_time
+  </sql>
+  <select id="selectByPrimaryKey" parameterType="java.lang.Long" resultMap="BaseResultMap">
+    select 
+    <include refid="Base_Column_List" />
+    from sys_user
+    where user_id = #{userId,jdbcType=BIGINT}
+  </select>
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.Long">
+    delete from sys_user
+    where user_id = #{userId,jdbcType=BIGINT}
+  </delete>
+  <insert id="insert" parameterType="org.example.wms.entity.SysUser">
+    insert into sys_user (user_id, family_name, given_name, nick_name, password, 
+      email, phonenumber, 
+      status, create_by, create_time, 
+      update_by, update_time)
+    values (#{userId,jdbcType=BIGINT}, #{familyName,jdbcType=VARCHAR}, #{givenName,jdbcType=VARCHAR}, #{nickName,jdbcType=VARCHAR}, #{password,jdbcType=VARCHAR}, 
+      #{email,jdbcType=VARCHAR}, #{phonenumber,jdbcType=VARCHAR}, 
+      #{status,jdbcType=VARCHAR}, #{createBy,jdbcType=VARCHAR}, #{createTime,jdbcType=TIMESTAMP}, 
+      #{updateBy,jdbcType=VARCHAR}, #{updateTime,jdbcType=TIMESTAMP})
+  </insert>
+  <insert id="insertSelective" parameterType="org.example.wms.entity.SysUser">
+    insert into sys_user
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="userId != null">
+        user_id,
+      </if>
+      <if test="familyName != null">
+        family_name,
+      </if>
+      <if test="givenName != null">
+        given_name,
+      </if>
+      <if test="nickName != null">
+        nick_name,
+      </if>
+      <if test="password != null">
+        password,
+      </if>
+      <if test="email != null">
+        email,
+      </if>
+      <if test="phonenumber != null">
+        phonenumber,
+      </if>
+      <if test="status != null">
+        status,
+      </if>
+      <if test="createBy != null">
+        create_by,
+      </if>
+      <if test="createTime != null">
+        create_time,
+      </if>
+      <if test="updateBy != null">
+        update_by,
+      </if>
+      <if test="updateTime != null">
+        update_time,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="userId != null">
+        #{userId,jdbcType=BIGINT},
+      </if>
+      <if test="familyName != null">
+        #{familyName,jdbcType=VARCHAR},
+      </if>
+      <if test="givenName != null">
+        #{givenName,jdbcType=VARCHAR},
+      </if>
+      <if test="nickName != null">
+        #{nickName,jdbcType=VARCHAR},
+      </if>
+      <if test="password != null">
+        #{password,jdbcType=VARCHAR},
+      </if>
+      <if test="email != null">
+        #{email,jdbcType=VARCHAR},
+      </if>
+      <if test="phonenumber != null">
+        #{phonenumber,jdbcType=VARCHAR},
+      </if>
+      <if test="status != null">
+        #{status,jdbcType=VARCHAR},
+      </if>
+      <if test="createBy != null">
+        #{createBy,jdbcType=VARCHAR},
+      </if>
+      <if test="createTime != null">
+        #{createTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="updateBy != null">
+        #{updateBy,jdbcType=VARCHAR},
+      </if>
+      <if test="updateTime != null">
+        #{updateTime,jdbcType=TIMESTAMP},
+      </if>
+    </trim>
+  </insert>
+  <update id="updateByPrimaryKeySelective" parameterType="org.example.wms.entity.SysUser">
+    update sys_user
+    <set>
+      <if test="familyName != null">
+        family_name = #{familyName,jdbcType=VARCHAR},
+      </if>
+      <if test="givenName != null">
+        given_name = #{givenName,jdbcType=VARCHAR},
+      </if>
+      <if test="nickName != null">
+        nick_name = #{nickName,jdbcType=VARCHAR},
+      </if>
+      <if test="password != null">
+        password = #{password,jdbcType=VARCHAR},
+      </if>
+      <if test="email != null">
+        email = #{email,jdbcType=VARCHAR},
+      </if>
+      <if test="phonenumber != null">
+        phonenumber = #{phonenumber,jdbcType=VARCHAR},
+      </if>
+      <if test="status != null">
+        status = #{status,jdbcType=VARCHAR},
+      </if>
+      <if test="createBy != null">
+        create_by = #{createBy,jdbcType=VARCHAR},
+      </if>
+      <if test="createTime != null">
+        create_time = #{createTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="updateBy != null">
+        update_by = #{updateBy,jdbcType=VARCHAR},
+      </if>
+      <if test="updateTime != null">
+        update_time = #{updateTime,jdbcType=TIMESTAMP},
+      </if>
+    </set>
+    where user_id = #{userId,jdbcType=BIGINT}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="org.example.wms.entity.SysUser">
+    update sys_user
+    set family_name = #{familyName,jdbcType=VARCHAR},
+      given_name = #{givenName,jdbcType=VARCHAR},
+      nick_name = #{nickName,jdbcType=VARCHAR},
+      password = #{password,jdbcType=VARCHAR},
+      email = #{email,jdbcType=VARCHAR},
+      phonenumber = #{phonenumber,jdbcType=VARCHAR},
+      status = #{status,jdbcType=VARCHAR},
+      create_by = #{createBy,jdbcType=VARCHAR},
+      create_time = #{createTime,jdbcType=TIMESTAMP},
+      update_by = #{updateBy,jdbcType=VARCHAR},
+      update_time = #{updateTime,jdbcType=TIMESTAMP}
+    where user_id = #{userId,jdbcType=BIGINT}
+  </update>
+  <select id="selectAll" resultMap="BaseResultMap">
+    select 
+    <include refid="Base_Column_List" />
+    from sys_user
+  </select>
+  <select id="selectByCondition" parameterType="org.example.wms.entity.SysUser" resultMap="BaseResultMap">
+    select 
+    <include refid="Base_Column_List" />
+    from sys_user
+    <where>
+      <if test="familyName != null and familyName != ''">
+        and family_name like concat('%', #{familyName}, '%')
+      </if>
+      <if test="givenName != null and givenName != ''">
+        and given_name like concat('%', #{givenName}, '%')
+      </if>
+      <if test="nickName != null and nickName != ''">
+        and nick_name like concat('%', #{nickName}, '%')
+      </if>
+      <if test="status != null and status != ''">
+        and status = #{status}
+      </if>
+    </where>
+  </select>
+  <select id="selectByUsername" parameterType="java.lang.String" resultMap="BaseResultMap">
+    select 
+    <include refid="Base_Column_List" />
+    from sys_user
+    where nick_name = #{value,jdbcType=VARCHAR}
+  </select>
+
+  <select id="selectAllWithRole" resultType="org.example.wms.vo.SysUserVO">
+    select
+      u.user_id as userId,
+      u.family_name as familyName,
+      u.given_name as givenName,
+      u.nick_name as nickName,
+      u.email as email,
+      u.phonenumber as phonenumber,
+      u.status as status,
+      u.create_time as createTime,
+      ur.role_id as roleId,
+      r.role_name as roleName
+    from sys_user u
+    left join sys_user_role ur on u.user_id = ur.user_id
+    left join sys_role r on ur.role_id = r.role_id
+    order by u.user_id
+  </select>
+
+  <select id="selectByConditionWithRole" parameterType="org.example.wms.entity.SysUser" resultType="org.example.wms.vo.SysUserVO">
+    select
+      u.user_id as userId,
+      u.family_name as familyName,
+      u.given_name as givenName,
+      u.nick_name as nickName,
+      u.email as email,
+      u.phonenumber as phonenumber,
+      u.status as status,
+      u.create_time as createTime,
+      ur.role_id as roleId,
+      r.role_name as roleName
+    from sys_user u
+    left join sys_user_role ur on u.user_id = ur.user_id
+    left join sys_role r on ur.role_id = r.role_id
+    <where>
+      <if test="familyName != null and familyName != ''">
+        and u.family_name like concat('%', #{familyName}, '%')
+      </if>
+      <if test="givenName != null and givenName != ''">
+        and u.given_name like concat('%', #{givenName}, '%')
+      </if>
+      <if test="nickName != null and nickName != ''">
+        and u.nick_name like concat('%', #{nickName}, '%')
+      </if>
+      <if test="status != null and status != ''">
+        and u.status = #{status}
+      </if>
+    </where>
+    order by u.user_id
+  </select>
+</mapper>

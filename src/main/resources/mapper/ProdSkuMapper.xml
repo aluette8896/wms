@@ -1,0 +1,426 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="org.example.wms.mapper.ProdSkuMapper">
+  <resultMap id="BaseResultMap" type="org.example.wms.entity.ProdSku">
+    <id column="id" jdbcType="BIGINT" property="id" />
+    <result column="sku_code" jdbcType="VARCHAR" property="skuCode" />
+    <result column="prod_name_eng" jdbcType="VARCHAR" property="prodNameEng" />
+    <result column="prod_name_chn" jdbcType="VARCHAR" property="prodNameChn" />
+    <result column="category_id" jdbcType="BIGINT" property="categoryId" />
+    <result column="second_category_id" jdbcType="BIGINT" property="secondCategoryId" />
+    <result column="first_category_id" jdbcType="BIGINT" property="firstCategoryId" />
+    <result column="image_url" jdbcType="VARCHAR" property="imageUrl" />
+    <result column="outer_image_url" jdbcType="VARCHAR" property="outerImageUrl" />
+    <result column="inner_image_url" jdbcType="VARCHAR" property="innerImageUrl" />
+    <result column="is_enabled" jdbcType="BOOLEAN" property="isEnabled" />
+    <result column="sale_storage_unit" jdbcType="VARCHAR" property="saleStorageUnit" />
+    <result column="storage_unit" jdbcType="VARCHAR" property="storageUnit" />
+    <result column="conversion_storage_to_sale_unit" jdbcType="DECIMAL" property="conversionStorageToSaleUnit" />
+    <result column="pallet_storage_capacity" jdbcType="DECIMAL" property="palletStorageCapacity" />
+    <result column="cost" jdbcType="DECIMAL" property="cost" />
+    <result column="weight" jdbcType="DECIMAL" property="weight" />
+    <result column="volume" jdbcType="DECIMAL" property="volume" />
+    <result column="prod_type" jdbcType="VARCHAR" property="prodType" />
+    <result column="storage_type_id" jdbcType="BIGINT" property="storageTypeId" />
+    <result column="origin" jdbcType="VARCHAR" property="origin" />
+    <result column="remark" jdbcType="VARCHAR" property="remark" />
+    <result column="create_time" jdbcType="TIMESTAMP" property="createTime" />
+    <result column="create_by" jdbcType="VARCHAR" property="createBy" />
+    <result column="update_by" jdbcType="VARCHAR" property="updateBy" />
+    <result column="update_time" jdbcType="TIMESTAMP" property="updateTime" />
+  </resultMap>
+
+  <sql id="Base_Column_List">
+    id, sku_code, prod_name_eng, prod_name_chn, category_id, second_category_id, first_category_id,
+    image_url, outer_image_url, inner_image_url, is_enabled, sale_storage_unit, storage_unit,
+    conversion_storage_to_sale_unit, pallet_storage_capacity, cost, weight, volume, prod_type,
+    storage_type_id, origin, remark, create_time, create_by, update_by, update_time
+  </sql>
+
+  <select id="selectByPrimaryKey" parameterType="java.lang.Long" resultMap="BaseResultMap">
+    select 
+    <include refid="Base_Column_List" />
+    from prod_sku
+    where id = #{id,jdbcType=BIGINT}
+  </select>
+
+  <select id="selectBySkuCode" parameterType="java.lang.String" resultMap="BaseResultMap">
+    select 
+    <include refid="Base_Column_List" />
+    from prod_sku
+    where sku_code = #{skuCode,jdbcType=VARCHAR}
+  </select>
+
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.Long">
+    delete from prod_sku
+    where id = #{id,jdbcType=BIGINT}
+  </delete>
+
+  <insert id="insert" parameterType="org.example.wms.entity.ProdSku" useGeneratedKeys="true" keyProperty="id">
+    insert into prod_sku (id, sku_code, prod_name_eng, 
+      prod_name_chn, category_id, second_category_id, 
+      first_category_id, image_url, outer_image_url, 
+      inner_image_url, is_enabled, sale_storage_unit, 
+      storage_unit, conversion_storage_to_sale_unit, 
+      pallet_storage_capacity, cost, weight, 
+      volume, prod_type, storage_type_id, 
+      origin, remark, create_time, 
+      create_by, update_by, update_time)
+    values (#{id,jdbcType=BIGINT}, #{skuCode,jdbcType=VARCHAR}, #{prodNameEng,jdbcType=VARCHAR}, 
+      #{prodNameChn,jdbcType=VARCHAR}, #{categoryId,jdbcType=BIGINT}, #{secondCategoryId,jdbcType=BIGINT}, 
+      #{firstCategoryId,jdbcType=BIGINT}, #{imageUrl,jdbcType=VARCHAR}, #{outerImageUrl,jdbcType=VARCHAR}, 
+      #{innerImageUrl,jdbcType=VARCHAR}, #{isEnabled,jdbcType=BOOLEAN}, #{saleStorageUnit,jdbcType=VARCHAR}, 
+      #{storageUnit,jdbcType=VARCHAR}, #{conversionStorageToSaleUnit,jdbcType=DECIMAL}, 
+      #{palletStorageCapacity,jdbcType=DECIMAL}, #{cost,jdbcType=DECIMAL}, #{weight,jdbcType=DECIMAL}, 
+      #{volume,jdbcType=DECIMAL}, #{prodType,jdbcType=VARCHAR}, #{storageTypeId,jdbcType=BIGINT}, 
+      #{origin,jdbcType=VARCHAR}, #{remark,jdbcType=VARCHAR}, #{createTime,jdbcType=TIMESTAMP}, 
+      #{createBy,jdbcType=VARCHAR}, #{updateBy,jdbcType=VARCHAR}, #{updateTime,jdbcType=TIMESTAMP})
+  </insert>
+
+  <insert id="insertSelective" parameterType="org.example.wms.entity.ProdSku" useGeneratedKeys="true" keyProperty="id">
+    insert into prod_sku
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        id,
+      </if>
+      <if test="skuCode != null">
+        sku_code,
+      </if>
+      <if test="prodNameEng != null">
+        prod_name_eng,
+      </if>
+      <if test="prodNameChn != null">
+        prod_name_chn,
+      </if>
+      <if test="categoryId != null">
+        category_id,
+      </if>
+      <if test="secondCategoryId != null">
+        second_category_id,
+      </if>
+      <if test="firstCategoryId != null">
+        first_category_id,
+      </if>
+      <if test="imageUrl != null">
+        image_url,
+      </if>
+      <if test="outerImageUrl != null">
+        outer_image_url,
+      </if>
+      <if test="innerImageUrl != null">
+        inner_image_url,
+      </if>
+      <if test="isEnabled != null">
+        is_enabled,
+      </if>
+      <if test="saleStorageUnit != null">
+        sale_storage_unit,
+      </if>
+      <if test="storageUnit != null">
+        storage_unit,
+      </if>
+      <if test="conversionStorageToSaleUnit != null">
+        conversion_storage_to_sale_unit,
+      </if>
+      <if test="palletStorageCapacity != null">
+        pallet_storage_capacity,
+      </if>
+      <if test="cost != null">
+        cost,
+      </if>
+      <if test="weight != null">
+        weight,
+      </if>
+      <if test="volume != null">
+        volume,
+      </if>
+      <if test="prodType != null">
+        prod_type,
+      </if>
+      <if test="storageTypeId != null">
+        storage_type_id,
+      </if>
+      <if test="origin != null">
+        origin,
+      </if>
+      <if test="remark != null">
+        remark,
+      </if>
+      <if test="createTime != null">
+        create_time,
+      </if>
+      <if test="createBy != null">
+        create_by,
+      </if>
+      <if test="updateBy != null">
+        update_by,
+      </if>
+      <if test="updateTime != null">
+        update_time,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        #{id,jdbcType=BIGINT},
+      </if>
+      <if test="skuCode != null">
+        #{skuCode,jdbcType=VARCHAR},
+      </if>
+      <if test="prodNameEng != null">
+        #{prodNameEng,jdbcType=VARCHAR},
+      </if>
+      <if test="prodNameChn != null">
+        #{prodNameChn,jdbcType=VARCHAR},
+      </if>
+      <if test="categoryId != null">
+        #{categoryId,jdbcType=BIGINT},
+      </if>
+      <if test="secondCategoryId != null">
+        #{secondCategoryId,jdbcType=BIGINT},
+      </if>
+      <if test="firstCategoryId != null">
+        #{firstCategoryId,jdbcType=BIGINT},
+      </if>
+      <if test="imageUrl != null">
+        #{imageUrl,jdbcType=VARCHAR},
+      </if>
+      <if test="outerImageUrl != null">
+        #{outerImageUrl,jdbcType=VARCHAR},
+      </if>
+      <if test="innerImageUrl != null">
+        #{innerImageUrl,jdbcType=VARCHAR},
+      </if>
+      <if test="isEnabled != null">
+        #{isEnabled,jdbcType=BOOLEAN},
+      </if>
+      <if test="saleStorageUnit != null">
+        #{saleStorageUnit,jdbcType=VARCHAR},
+      </if>
+      <if test="storageUnit != null">
+        #{storageUnit,jdbcType=VARCHAR},
+      </if>
+      <if test="conversionStorageToSaleUnit != null">
+        #{conversionStorageToSaleUnit,jdbcType=DECIMAL},
+      </if>
+      <if test="palletStorageCapacity != null">
+        #{palletStorageCapacity,jdbcType=DECIMAL},
+      </if>
+      <if test="cost != null">
+        #{cost,jdbcType=DECIMAL},
+      </if>
+      <if test="weight != null">
+        #{weight,jdbcType=DECIMAL},
+      </if>
+      <if test="volume != null">
+        #{volume,jdbcType=DECIMAL},
+      </if>
+      <if test="prodType != null">
+        #{prodType,jdbcType=VARCHAR},
+      </if>
+      <if test="storageTypeId != null">
+        #{storageTypeId,jdbcType=BIGINT},
+      </if>
+      <if test="origin != null">
+        #{origin,jdbcType=VARCHAR},
+      </if>
+      <if test="remark != null">
+        #{remark,jdbcType=VARCHAR},
+      </if>
+      <if test="createTime != null">
+        #{createTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="createBy != null">
+        #{createBy,jdbcType=VARCHAR},
+      </if>
+      <if test="updateBy != null">
+        #{updateBy,jdbcType=VARCHAR},
+      </if>
+      <if test="updateTime != null">
+        #{updateTime,jdbcType=TIMESTAMP},
+      </if>
+    </trim>
+  </insert>
+
+  <update id="updateByPrimaryKeySelective" parameterType="org.example.wms.entity.ProdSku">
+    update prod_sku
+    <set>
+      <if test="skuCode != null">
+        sku_code = #{skuCode,jdbcType=VARCHAR},
+      </if>
+      <if test="prodNameEng != null">
+        prod_name_eng = #{prodNameEng,jdbcType=VARCHAR},
+      </if>
+      <if test="prodNameChn != null">
+        prod_name_chn = #{prodNameChn,jdbcType=VARCHAR},
+      </if>
+      <if test="categoryId != null">
+        category_id = #{categoryId,jdbcType=BIGINT},
+      </if>
+      <if test="secondCategoryId != null">
+        second_category_id = #{secondCategoryId,jdbcType=BIGINT},
+      </if>
+      <if test="firstCategoryId != null">
+        first_category_id = #{firstCategoryId,jdbcType=BIGINT},
+      </if>
+      <if test="imageUrl != null">
+        image_url = #{imageUrl,jdbcType=VARCHAR},
+      </if>
+      <if test="outerImageUrl != null">
+        outer_image_url = #{outerImageUrl,jdbcType=VARCHAR},
+      </if>
+      <if test="innerImageUrl != null">
+        inner_image_url = #{innerImageUrl,jdbcType=VARCHAR},
+      </if>
+      <if test="isEnabled != null">
+        is_enabled = #{isEnabled,jdbcType=BOOLEAN},
+      </if>
+      <if test="saleStorageUnit != null">
+        sale_storage_unit = #{saleStorageUnit,jdbcType=VARCHAR},
+      </if>
+      <if test="storageUnit != null">
+        storage_unit = #{storageUnit,jdbcType=VARCHAR},
+      </if>
+      <if test="conversionStorageToSaleUnit != null">
+        conversion_storage_to_sale_unit = #{conversionStorageToSaleUnit,jdbcType=DECIMAL},
+      </if>
+      <if test="palletStorageCapacity != null">
+        pallet_storage_capacity = #{palletStorageCapacity,jdbcType=DECIMAL},
+      </if>
+      <if test="cost != null">
+        cost = #{cost,jdbcType=DECIMAL},
+      </if>
+      <if test="weight != null">
+        weight = #{weight,jdbcType=DECIMAL},
+      </if>
+      <if test="volume != null">
+        volume = #{volume,jdbcType=DECIMAL},
+      </if>
+      <if test="prodType != null">
+        prod_type = #{prodType,jdbcType=VARCHAR},
+      </if>
+      <if test="storageTypeId != null">
+        storage_type_id = #{storageTypeId,jdbcType=BIGINT},
+      </if>
+      <if test="origin != null">
+        origin = #{origin,jdbcType=VARCHAR},
+      </if>
+      <if test="remark != null">
+        remark = #{remark,jdbcType=VARCHAR},
+      </if>
+      <if test="createTime != null">
+        create_time = #{createTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="createBy != null">
+        create_by = #{createBy,jdbcType=VARCHAR},
+      </if>
+      <if test="updateBy != null">
+        update_by = #{updateBy,jdbcType=VARCHAR},
+      </if>
+      <if test="updateTime != null">
+        update_time = #{updateTime,jdbcType=TIMESTAMP},
+      </if>
+    </set>
+    where id = #{id,jdbcType=BIGINT}
+  </update>
+
+  <update id="updateByPrimaryKey" parameterType="org.example.wms.entity.ProdSku">
+    update prod_sku
+    set sku_code = #{skuCode,jdbcType=VARCHAR},
+      prod_name_eng = #{prodNameEng,jdbcType=VARCHAR},
+      prod_name_chn = #{prodNameChn,jdbcType=VARCHAR},
+      category_id = #{categoryId,jdbcType=BIGINT},
+      second_category_id = #{secondCategoryId,jdbcType=BIGINT},
+      first_category_id = #{firstCategoryId,jdbcType=BIGINT},
+      image_url = #{imageUrl,jdbcType=VARCHAR},
+      outer_image_url = #{outerImageUrl,jdbcType=VARCHAR},
+      inner_image_url = #{innerImageUrl,jdbcType=VARCHAR},
+      is_enabled = #{isEnabled,jdbcType=BOOLEAN},
+      sale_storage_unit = #{saleStorageUnit,jdbcType=VARCHAR},
+      storage_unit = #{storageUnit,jdbcType=VARCHAR},
+      conversion_storage_to_sale_unit = #{conversionStorageToSaleUnit,jdbcType=DECIMAL},
+      pallet_storage_capacity = #{palletStorageCapacity,jdbcType=DECIMAL},
+      cost = #{cost,jdbcType=DECIMAL},
+      weight = #{weight,jdbcType=DECIMAL},
+      volume = #{volume,jdbcType=DECIMAL},
+      prod_type = #{prodType,jdbcType=VARCHAR},
+      storage_type_id = #{storageTypeId,jdbcType=BIGINT},
+      origin = #{origin,jdbcType=VARCHAR},
+      remark = #{remark,jdbcType=VARCHAR},
+      create_time = #{createTime,jdbcType=TIMESTAMP},
+      create_by = #{createBy,jdbcType=VARCHAR},
+      update_by = #{updateBy,jdbcType=VARCHAR},
+      update_time = #{updateTime,jdbcType=TIMESTAMP}
+    where id = #{id,jdbcType=BIGINT}
+  </update>
+
+  <select id="selectAll" resultMap="BaseResultMap">
+    select 
+    <include refid="Base_Column_List" />
+    from prod_sku
+    order by create_time desc
+  </select>
+
+  <select id="selectByCondition" parameterType="org.example.wms.entity.ProdSku" resultMap="BaseResultMap">
+    select 
+    <include refid="Base_Column_List" />
+    from prod_sku
+    <where>
+      <if test="skuCode != null and skuCode != ''">
+        and sku_code like concat('%', #{skuCode,jdbcType=VARCHAR}, '%')
+      </if>
+      <if test="prodNameEng != null and prodNameEng != ''">
+        and prod_name_eng like concat('%', #{prodNameEng,jdbcType=VARCHAR}, '%')
+      </if>
+      <if test="prodNameChn != null and prodNameChn != ''">
+        and prod_name_chn like concat('%', #{prodNameChn,jdbcType=VARCHAR}, '%')
+      </if>
+      <if test="categoryId != null">
+        and category_id = #{categoryId,jdbcType=BIGINT}
+      </if>
+      <if test="secondCategoryId != null">
+        and second_category_id = #{secondCategoryId,jdbcType=BIGINT}
+      </if>
+      <if test="firstCategoryId != null">
+        and first_category_id = #{firstCategoryId,jdbcType=BIGINT}
+      </if>
+      <if test="isEnabled != null">
+        and is_enabled = #{isEnabled,jdbcType=BOOLEAN}
+      </if>
+      <if test="prodType != null and prodType != ''">
+        and prod_type = #{prodType,jdbcType=VARCHAR}
+      </if>
+      <if test="storageTypeId != null">
+        and storage_type_id = #{storageTypeId,jdbcType=BIGINT}
+      </if>
+      <if test="origin != null and origin != ''">
+        and origin = #{origin,jdbcType=VARCHAR}
+      </if>
+    </where>
+    order by create_time desc
+  </select>
+
+  <select id="selectByCategoryId" parameterType="java.lang.Long" resultMap="BaseResultMap">
+    select 
+    <include refid="Base_Column_List" />
+    from prod_sku
+    where category_id = #{categoryId,jdbcType=BIGINT}
+    order by create_time desc
+  </select>
+
+  <select id="selectByStorageTypeId" parameterType="java.lang.Long" resultMap="BaseResultMap">
+    select 
+    <include refid="Base_Column_List" />
+    from prod_sku
+    where storage_type_id = #{storageTypeId,jdbcType=BIGINT}
+    order by create_time desc
+  </select>
+
+  <select id="selectByTagId" parameterType="java.lang.Long" resultMap="BaseResultMap">
+    select 
+    <include refid="Base_Column_List" />
+    from prod_sku
+    inner join prod_tag_sku on prod_sku.id = prod_tag_sku.sku_id
+    where prod_tag_sku.tag_id = #{tagId,jdbcType=BIGINT}
+    order by prod_sku.create_time desc
+  </select>
+</mapper>

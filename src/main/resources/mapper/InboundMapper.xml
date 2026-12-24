@@ -1,0 +1,301 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="org.example.wms.mapper.InboundMapper">
+  <resultMap id="BaseResultMap" type="org.example.wms.entity.Inbound">
+    <id column="id" jdbcType="BIGINT" property="id" />
+    <result column="inbound_no" jdbcType="VARCHAR" property="inboundNo" />
+    <result column="supplier_id" jdbcType="BIGINT" property="supplierId" />
+    <result column="supplier_name" jdbcType="VARCHAR" property="supplierName" />
+    <result column="supplier_phone" jdbcType="VARCHAR" property="supplierPhone" />
+    <result column="warehouse_id" jdbcType="BIGINT" property="warehouseId" />
+    <result column="estimated_arrival_time" jdbcType="TIMESTAMP" property="estimatedArrivalTime" />
+    <result column="inbound_status" jdbcType="VARCHAR" property="inboundStatus" />
+    <result column="inbound_type" jdbcType="VARCHAR" property="inboundType" />
+    <result column="create_by" jdbcType="BIGINT" property="createBy" />
+    <result column="update_by" jdbcType="BIGINT" property="updateBy" />
+    <result column="create_time" jdbcType="TIMESTAMP" property="createTime" />
+    <result column="update_time" jdbcType="TIMESTAMP" property="updateTime" />
+    <result column="inbound_date" jdbcType="DATE" property="inboundDate" />
+    <result column="remark" jdbcType="VARCHAR" property="remark" />
+    <result column="attachment_urls" jdbcType="VARCHAR" property="attachmentUrls" />
+    <result column="supplier_code" jdbcType="VARCHAR" property="supplierCode" />
+    <result column="supplier_contact" jdbcType="VARCHAR" property="supplierContact" />
+  </resultMap>
+  <sql id="Base_Column_List">
+    id, inbound_no, supplier_id, supplier_name, supplier_phone, warehouse_id, 
+    estimated_arrival_time, inbound_status, inbound_type, create_by, update_by, 
+    create_time, update_time, inbound_date, remark, attachment_urls, supplier_code, supplier_contact
+  </sql>
+  <select id="selectByPrimaryKey" parameterType="java.lang.Long" resultMap="BaseResultMap">
+    select 
+    <include refid="Base_Column_List" />
+    from inbound
+    where id = #{id,jdbcType=BIGINT}
+  </select>
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.Long">
+    delete from inbound
+    where id = #{id,jdbcType=BIGINT}
+  </delete>
+  <insert id="insert" parameterType="org.example.wms.entity.Inbound">
+    insert into inbound (id, inbound_no, supplier_id, 
+      supplier_name, supplier_phone, warehouse_id, 
+      estimated_arrival_time, inbound_status, inbound_type, 
+      create_by, update_by, create_time, update_time, inbound_date, remark, 
+      attachment_urls, supplier_code, supplier_contact)
+    values (#{id,jdbcType=BIGINT}, #{inboundNo,jdbcType=VARCHAR}, #{supplierId,jdbcType=BIGINT}, 
+      #{supplierName,jdbcType=VARCHAR}, #{supplierPhone,jdbcType=VARCHAR}, #{warehouseId,jdbcType=BIGINT}, 
+      #{estimatedArrivalTime,jdbcType=TIMESTAMP}, #{inboundStatus,jdbcType=VARCHAR}, #{inboundType,jdbcType=VARCHAR}, 
+      #{createBy,jdbcType=BIGINT}, #{updateBy,jdbcType=BIGINT}, #{createTime,jdbcType=TIMESTAMP}, 
+      #{updateTime,jdbcType=TIMESTAMP}, #{inboundDate,jdbcType=DATE}, #{remark,jdbcType=VARCHAR},
+      #{attachmentUrls,jdbcType=VARCHAR}, #{supplierCode,jdbcType=VARCHAR}, #{supplierContact,jdbcType=VARCHAR})
+  </insert>
+  <insert id="insertSelective" parameterType="org.example.wms.entity.Inbound">
+    insert into inbound
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        id,
+      </if>
+      <if test="inboundNo != null">
+        inbound_no,
+      </if>
+      <if test="supplierId != null">
+        supplier_id,
+      </if>
+      <if test="supplierName != null">
+        supplier_name,
+      </if>
+      <if test="supplierPhone != null">
+        supplier_phone,
+      </if>
+      <if test="warehouseId != null">
+        warehouse_id,
+      </if>
+      <if test="estimatedArrivalTime != null">
+        estimated_arrival_time,
+      </if>
+      <if test="inboundStatus != null">
+        inbound_status,
+      </if>
+      <if test="inboundType != null">
+        inbound_type,
+      </if>
+      <if test="createBy != null">
+        create_by,
+      </if>
+      <if test="updateBy != null">
+        update_by,
+      </if>
+      <if test="createTime != null">
+        create_time,
+      </if>
+      <if test="updateTime != null">
+        update_time,
+      </if>
+      <if test="inboundDate != null">
+        inbound_date,
+      </if>
+      <if test="remark != null">
+        remark,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        #{id,jdbcType=BIGINT},
+      </if>
+      <if test="inboundNo != null">
+        #{inboundNo,jdbcType=VARCHAR},
+      </if>
+      <if test="supplierId != null">
+        #{supplierId,jdbcType=BIGINT},
+      </if>
+      <if test="supplierName != null">
+        #{supplierName,jdbcType=VARCHAR},
+      </if>
+      <if test="supplierPhone != null">
+        #{supplierPhone,jdbcType=VARCHAR},
+      </if>
+      <if test="warehouseId != null">
+        #{warehouseId,jdbcType=BIGINT},
+      </if>
+      <if test="estimatedArrivalTime != null">
+        #{estimatedArrivalTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="inboundStatus != null">
+        #{inboundStatus,jdbcType=VARCHAR},
+      </if>
+      <if test="inboundType != null">
+        #{inboundType,jdbcType=VARCHAR},
+      </if>
+      <if test="createBy != null">
+        #{createBy,jdbcType=BIGINT},
+      </if>
+      <if test="updateBy != null">
+        #{updateBy,jdbcType=BIGINT},
+      </if>
+      <if test="createTime != null">
+        #{createTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="updateTime != null">
+        #{updateTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="inboundDate != null">
+        #{inboundDate,jdbcType=DATE},
+      </if>
+      <if test="remark != null">
+        #{remark,jdbcType=VARCHAR},
+      </if>
+      <if test="attachmentUrls != null">
+        #{attachmentUrls,jdbcType=VARCHAR},
+      </if>
+      <if test="supplierCode != null">
+        #{supplierCode,jdbcType=VARCHAR},
+      </if>
+      <if test="supplierContact != null">
+        #{supplierContact,jdbcType=VARCHAR},
+      </if>
+    </trim>
+  </insert>
+  <update id="updateByPrimaryKeySelective" parameterType="org.example.wms.entity.Inbound">
+    update inbound
+    <set>
+      <if test="inboundNo != null">
+        inbound_no = #{inboundNo,jdbcType=VARCHAR},
+      </if>
+      <if test="supplierId != null">
+        supplier_id = #{supplierId,jdbcType=BIGINT},
+      </if>
+      <if test="supplierName != null">
+        supplier_name = #{supplierName,jdbcType=VARCHAR},
+      </if>
+      <if test="supplierPhone != null">
+        supplier_phone = #{supplierPhone,jdbcType=VARCHAR},
+      </if>
+      <if test="warehouseId != null">
+        warehouse_id = #{warehouseId,jdbcType=BIGINT},
+      </if>
+      <if test="estimatedArrivalTime != null">
+        estimated_arrival_time = #{estimatedArrivalTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="inboundStatus != null">
+        inbound_status = #{inboundStatus,jdbcType=VARCHAR},
+      </if>
+      <if test="inboundType != null">
+        inbound_type = #{inboundType,jdbcType=VARCHAR},
+      </if>
+      <if test="createBy != null">
+        create_by = #{createBy,jdbcType=BIGINT},
+      </if>
+      <if test="updateBy != null">
+        update_by = #{updateBy,jdbcType=BIGINT},
+      </if>
+      <if test="createTime != null">
+        create_time = #{createTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="updateTime != null">
+        update_time = #{updateTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="inboundDate != null">
+        inbound_date = #{inboundDate,jdbcType=DATE},
+      </if>
+      <if test="remark != null">
+        remark = #{remark,jdbcType=VARCHAR},
+      </if>
+      <if test="attachmentUrls != null">
+        attachment_urls = #{attachmentUrls,jdbcType=VARCHAR},
+      </if>
+      <if test="supplierCode != null">
+        supplier_code = #{supplierCode,jdbcType=VARCHAR},
+      </if>
+      <if test="supplierContact != null">
+        supplier_contact = #{supplierContact,jdbcType=VARCHAR},
+      </if>
+    </set>
+    where id = #{id,jdbcType=BIGINT}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="org.example.wms.entity.Inbound">
+    update inbound
+    set inbound_no = #{inboundNo,jdbcType=VARCHAR},
+      supplier_id = #{supplierId,jdbcType=BIGINT},
+      supplier_name = #{supplierName,jdbcType=VARCHAR},
+      supplier_phone = #{supplierPhone,jdbcType=VARCHAR},
+      warehouse_id = #{warehouseId,jdbcType=BIGINT},
+      estimated_arrival_time = #{estimatedArrivalTime,jdbcType=TIMESTAMP},
+      inbound_status = #{inboundStatus,jdbcType=VARCHAR},
+      inbound_type = #{inboundType,jdbcType=VARCHAR},
+      create_by = #{createBy,jdbcType=BIGINT},
+      update_by = #{updateBy,jdbcType=BIGINT},
+      create_time = #{createTime,jdbcType=TIMESTAMP},
+      update_time = #{updateTime,jdbcType=TIMESTAMP},
+      inbound_date = #{inboundDate,jdbcType=DATE},
+      remark = #{remark,jdbcType=VARCHAR},
+      attachment_urls = #{attachmentUrls,jdbcType=VARCHAR},
+      supplier_code = #{supplierCode,jdbcType=VARCHAR},
+      supplier_contact = #{supplierContact,jdbcType=VARCHAR}
+    where id = #{id,jdbcType=BIGINT}
+  </update>
+  <select id="selectAll" resultMap="BaseResultMap">
+    select 
+    <include refid="Base_Column_List" />
+    from inbound
+  </select>
+  <select id="selectByCondition" parameterType="org.example.wms.entity.Inbound" resultMap="BaseResultMap">
+    select 
+    <include refid="Base_Column_List" />
+    from inbound
+    <where>
+      <if test="warehouseId != null">
+        and warehouse_id = #{warehouseId}
+      </if>
+      <if test="inboundType != null and inboundType != ''">
+        and inbound_type = #{inboundType}
+      </if>
+      <if test="inboundNo != null and inboundNo != ''">
+        and inbound_no like concat('%', #{inboundNo}, '%')
+      </if>
+      <if test="status != null and status != ''">
+        and status = #{status}
+      </if>
+    </where>
+    order by create_time desc
+  </select>
+  <select id="selectMaxInboundNoByPrefix" parameterType="java.lang.String" resultType="java.lang.String">
+    select max(inbound_no) from inbound
+    where inbound_no like concat(#{prefix}, '%')
+  </select>
+
+  <resultMap id="VOResultMap" type="org.example.wms.vo.InboundVO">
+    <id column="id" jdbcType="BIGINT" property="id" />
+    <result column="inbound_no" jdbcType="VARCHAR" property="inboundNo" />
+    <result column="supplier_id" jdbcType="BIGINT" property="supplierId" />
+    <result column="supplier_name" jdbcType="VARCHAR" property="supplierName" />
+    <result column="supplier_phone" jdbcType="VARCHAR" property="supplierPhone" />
+    <result column="warehouse_id" jdbcType="BIGINT" property="warehouseId" />
+    <result column="warehouse_name" jdbcType="VARCHAR" property="warehouseName" />
+    <result column="estimated_arrival_time" jdbcType="TIMESTAMP" property="estimatedArrivalTime" />
+    <result column="inbound_status" jdbcType="VARCHAR" property="inboundStatus" />
+    <result column="inbound_type" jdbcType="VARCHAR" property="inboundType" />
+    <result column="create_time" jdbcType="TIMESTAMP" property="createTime" />
+    <result column="inbound_date" jdbcType="DATE" property="inboundDate" />
+    <result column="remark" jdbcType="VARCHAR" property="remark" />
+  </resultMap>
+
+  <select id="selectAllWithDetails" resultMap="VOResultMap">
+    SELECT
+      i.id,
+      i.inbound_no,
+      i.supplier_id,
+      i.supplier_name,
+      i.supplier_phone,
+      i.warehouse_id,
+      w.warehouse_name,
+      i.estimated_arrival_time,
+      i.inbound_status,
+      i.inbound_type,
+      i.create_time,
+      i.inbound_date,
+      i.remark
+    FROM inbound i
+    LEFT JOIN warehouse w ON i.warehouse_id = w.id
+    ORDER BY i.create_time DESC
+  </select>
+</mapper>

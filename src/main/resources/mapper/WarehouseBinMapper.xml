@@ -1,0 +1,253 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="org.example.wms.mapper.WarehouseBinMapper">
+  <resultMap id="BaseResultMap" type="org.example.wms.entity.WarehouseBin">
+    <id column="id" jdbcType="BIGINT" property="id" />
+    <result column="bin_name" jdbcType="VARCHAR" property="binName" />
+    <result column="warehouse_id" jdbcType="BIGINT" property="warehouseId" />
+    <result column="zone_id" jdbcType="BIGINT" property="zoneId" />
+    <result column="on_zoom_level" jdbcType="INTEGER" property="onZoomLevel" />
+    <result column="rack_type" jdbcType="VARCHAR" property="rackType" />
+    <result column="bin_type" jdbcType="VARCHAR" property="binType" />
+    <result column="maximum_capcity" jdbcType="DECIMAL" property="maximumCapcity" />
+    <result column="capcity_unit" jdbcType="VARCHAR" property="capcityUnit" />
+    <result column="maximum_volume" jdbcType="DECIMAL" property="maximumVolume" />
+    <result column="volume_unit" jdbcType="VARCHAR" property="volumeUnit" />
+    <result column="storage_rule" jdbcType="VARCHAR" property="storageRule" />
+    <result column="is_enabled" jdbcType="BOOLEAN" property="isEnabled" />
+    <result column="low_storage_alert_rato" jdbcType="DECIMAL" property="lowStorageAlertRato" />
+  </resultMap>
+  <sql id="Base_Column_List">
+    id, bin_name, warehouse_id, zone_id, on_zoom_level, rack_type, bin_type, maximum_capcity, 
+    capcity_unit, maximum_volume, volume_unit, storage_rule, is_enabled, low_storage_alert_rato
+  </sql>
+  <select id="selectByPrimaryKey" parameterType="java.lang.Long" resultMap="BaseResultMap">
+    select 
+    <include refid="Base_Column_List" />
+    from warehouse_bin
+    where id = #{id,jdbcType=BIGINT}
+  </select>
+  <select id="selectByCode" parameterType="java.lang.String" resultMap="BaseResultMap">
+    select 
+    <include refid="Base_Column_List" />
+    from warehouse_bin
+    where bin_name = #{code,jdbcType=VARCHAR}
+  </select>
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.Long">
+    delete from warehouse_bin
+    where id = #{id,jdbcType=BIGINT}
+  </delete>
+  <insert id="insert" parameterType="org.example.wms.entity.WarehouseBin">
+    insert into warehouse_bin (id, bin_name, warehouse_id, 
+      zone_id, on_zoom_level, rack_type, 
+      bin_type, maximum_capcity, capcity_unit, 
+      maximum_volume, volume_unit, storage_rule, 
+      is_enabled, low_storage_alert_rato)
+    values (#{id,jdbcType=BIGINT}, #{binName,jdbcType=VARCHAR}, #{warehouseId,jdbcType=BIGINT}, 
+      #{zoneId,jdbcType=BIGINT}, #{onZoomLevel,jdbcType=INTEGER}, #{rackType,jdbcType=VARCHAR}, 
+      #{binType,jdbcType=VARCHAR}, #{maximumCapcity,jdbcType=DECIMAL}, #{capcityUnit,jdbcType=VARCHAR}, 
+      #{maximumVolume,jdbcType=DECIMAL}, #{volumeUnit,jdbcType=VARCHAR}, #{storageRule,jdbcType=VARCHAR}, 
+      #{isEnabled,jdbcType=BOOLEAN}, #{lowStorageAlertRato,jdbcType=DECIMAL})
+  </insert>
+  <insert id="insertSelective" parameterType="org.example.wms.entity.WarehouseBin">
+    insert into warehouse_bin
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        id,
+      </if>
+      <if test="binName != null">
+        bin_name,
+      </if>
+      <if test="warehouseId != null">
+        warehouse_id,
+      </if>
+      <if test="zoneId != null">
+        zone_id,
+      </if>
+      <if test="onZoomLevel != null">
+        on_zoom_level,
+      </if>
+      <if test="rackType != null">
+        rack_type,
+      </if>
+      <if test="binType != null">
+        bin_type,
+      </if>
+      <if test="maximumCapcity != null">
+        maximum_capcity,
+      </if>
+      <if test="capcityUnit != null">
+        capcity_unit,
+      </if>
+      <if test="maximumVolume != null">
+        maximum_volume,
+      </if>
+      <if test="volumeUnit != null">
+        volume_unit,
+      </if>
+      <if test="storageRule != null">
+        storage_rule,
+      </if>
+      <if test="isEnabled != null">
+        is_enabled,
+      </if>
+      <if test="lowStorageAlertRato != null">
+        low_storage_alert_rato,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        #{id,jdbcType=BIGINT},
+      </if>
+      <if test="binName != null">
+        #{binName,jdbcType=VARCHAR},
+      </if>
+      <if test="warehouseId != null">
+        #{warehouseId,jdbcType=BIGINT},
+      </if>
+      <if test="zoneId != null">
+        #{zoneId,jdbcType=BIGINT},
+      </if>
+      <if test="onZoomLevel != null">
+        #{onZoomLevel,jdbcType=INTEGER},
+      </if>
+      <if test="rackType != null">
+        #{rackType,jdbcType=VARCHAR},
+      </if>
+      <if test="binType != null">
+        #{binType,jdbcType=VARCHAR},
+      </if>
+      <if test="maximumCapcity != null">
+        #{maximumCapcity,jdbcType=DECIMAL},
+      </if>
+      <if test="capcityUnit != null">
+        #{capcityUnit,jdbcType=VARCHAR},
+      </if>
+      <if test="maximumVolume != null">
+        #{maximumVolume,jdbcType=DECIMAL},
+      </if>
+      <if test="volumeUnit != null">
+        #{volumeUnit,jdbcType=VARCHAR},
+      </if>
+      <if test="storageRule != null">
+        #{storageRule,jdbcType=VARCHAR},
+      </if>
+      <if test="isEnabled != null">
+        #{isEnabled,jdbcType=BOOLEAN},
+      </if>
+      <if test="lowStorageAlertRato != null">
+        #{lowStorageAlertRato,jdbcType=DECIMAL},
+      </if>
+    </trim>
+  </insert>
+  <update id="updateByPrimaryKeySelective" parameterType="org.example.wms.entity.WarehouseBin">
+    update warehouse_bin
+    <set>
+      <if test="binName != null">
+        bin_name = #{binName,jdbcType=VARCHAR},
+      </if>
+      <if test="warehouseId != null">
+        warehouse_id = #{warehouseId,jdbcType=BIGINT},
+      </if>
+      <if test="zoneId != null">
+        zone_id = #{zoneId,jdbcType=BIGINT},
+      </if>
+      <if test="onZoomLevel != null">
+        on_zoom_level = #{onZoomLevel,jdbcType=INTEGER},
+      </if>
+      <if test="rackType != null">
+        rack_type = #{rackType,jdbcType=VARCHAR},
+      </if>
+      <if test="binType != null">
+        bin_type = #{binType,jdbcType=VARCHAR},
+      </if>
+      <if test="maximumCapcity != null">
+        maximum_capcity = #{maximumCapcity,jdbcType=DECIMAL},
+      </if>
+      <if test="capcityUnit != null">
+        capcity_unit = #{capcityUnit,jdbcType=VARCHAR},
+      </if>
+      <if test="maximumVolume != null">
+        maximum_volume = #{maximumVolume,jdbcType=DECIMAL},
+      </if>
+      <if test="volumeUnit != null">
+        volume_unit = #{volumeUnit,jdbcType=VARCHAR},
+      </if>
+      <if test="storageRule != null">
+        storage_rule = #{storageRule,jdbcType=VARCHAR},
+      </if>
+      <if test="isEnabled != null">
+        is_enabled = #{isEnabled,jdbcType=BOOLEAN},
+      </if>
+      <if test="lowStorageAlertRato != null">
+        low_storage_alert_rato = #{lowStorageAlertRato,jdbcType=DECIMAL},
+      </if>
+    </set>
+    where id = #{id,jdbcType=BIGINT}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="org.example.wms.entity.WarehouseBin">
+    update warehouse_bin
+    set bin_name = #{binName,jdbcType=VARCHAR},
+      warehouse_id = #{warehouseId,jdbcType=BIGINT},
+      zone_id = #{zoneId,jdbcType=BIGINT},
+      on_zoom_level = #{onZoomLevel,jdbcType=INTEGER},
+      rack_type = #{rackType,jdbcType=VARCHAR},
+      bin_type = #{binType,jdbcType=VARCHAR},
+      maximum_capcity = #{maximumCapcity,jdbcType=DECIMAL},
+      capcity_unit = #{capcityUnit,jdbcType=VARCHAR},
+      maximum_volume = #{maximumVolume,jdbcType=DECIMAL},
+      volume_unit = #{volumeUnit,jdbcType=VARCHAR},
+      storage_rule = #{storageRule,jdbcType=VARCHAR},
+      is_enabled = #{isEnabled,jdbcType=BOOLEAN},
+      low_storage_alert_rato = #{lowStorageAlertRato,jdbcType=DECIMAL}
+    where id = #{id,jdbcType=BIGINT}
+  </update>
+  <select id="selectAll" resultMap="BaseResultMap">
+    select 
+    <include refid="Base_Column_List" />
+    from warehouse_bin
+  </select>
+  <select id="selectByCondition" parameterType="org.example.wms.entity.WarehouseBin" resultMap="BaseResultMap">
+    select 
+    <include refid="Base_Column_List" />
+    from warehouse_bin
+    <where>
+      <if test="warehouseId != null">
+        and warehouse_id = #{warehouseId}
+      </if>
+      <if test="zoneId != null">
+        and zone_id = #{zoneId}
+      </if>
+      <if test="binName != null and binName != ''">
+        and bin_name like concat('%', #{binName}, '%')
+      </if>
+      <if test="rackType != null and rackType != ''">
+        and rack_type = #{rackType}
+      </if>
+      <if test="binType != null and binType != ''">
+        and bin_type = #{binType}
+      </if>
+      <if test="isEnabled != null">
+        and is_enabled = #{isEnabled}
+      </if>
+    </where>
+  </select>
+  <select id="selectByWarehouseId" parameterType="java.lang.Long" resultMap="BaseResultMap">
+    select 
+    <include refid="Base_Column_List" />
+    from warehouse_bin
+    where warehouse_id = #{warehouseId,jdbcType=BIGINT}
+  </select>
+  <select id="selectByZoneId" parameterType="java.lang.Long" resultMap="BaseResultMap">
+    select 
+    <include refid="Base_Column_List" />
+    from warehouse_bin
+    where zone_id = #{zoneId,jdbcType=BIGINT}
+  </select>
+  <select id="selectByRackId" parameterType="java.lang.Long" resultMap="BaseResultMap">
+    select 
+    <include refid="Base_Column_List" />
+    from warehouse_bin
+    where zone_id = #{rackId,jdbcType=BIGINT}
+  </select>
+</mapper>

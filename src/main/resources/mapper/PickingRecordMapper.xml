@@ -1,0 +1,304 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="org.example.wms.mapper.PickingRecordMapper">
+  <resultMap id="BaseResultMap" type="org.example.wms.entity.PickingRecord">
+    <id column="id" jdbcType="BIGINT" property="id" />
+    <result column="picking_task_id" jdbcType="BIGINT" property="pickingTaskId" />
+    <result column="outbound_id" jdbcType="BIGINT" property="outboundId" />
+    <result column="outbound_detail_id" jdbcType="BIGINT" property="outboundDetailId" />
+    <result column="sku_id" jdbcType="BIGINT" property="skuId" />
+    <result column="sku_code" jdbcType="VARCHAR" property="skuCode" />
+    <result column="sku_name" jdbcType="VARCHAR" property="skuName" />
+    <result column="pick_qty" jdbcType="DECIMAL" property="pickQty" />
+    <result column="actual_qty" jdbcType="DECIMAL" property="actualQty" />
+    <result column="warehouse_id" jdbcType="BIGINT" property="warehouseId" />
+    <result column="zone_id" jdbcType="BIGINT" property="zoneId" />
+    <result column="rack_id" jdbcType="BIGINT" property="rackId" />
+    <result column="bin_id" jdbcType="BIGINT" property="binId" />
+    <result column="bin_code" jdbcType="VARCHAR" property="binCode" />
+    <result column="batch_no" jdbcType="VARCHAR" property="batchNo" />
+    <result column="picker" jdbcType="VARCHAR" property="picker" />
+    <result column="pick_time" jdbcType="TIMESTAMP" property="pickTime" />
+    <result column="status" jdbcType="VARCHAR" property="status" />
+    <result column="remark" jdbcType="VARCHAR" property="remark" />
+  </resultMap>
+  <sql id="Base_Column_List">
+    id, picking_task_id, outbound_id, outbound_detail_id, sku_id, sku_code, sku_name, 
+    pick_qty, actual_qty, warehouse_id, zone_id, rack_id, bin_id, bin_code, batch_no, 
+    picker, pick_time, status, remark
+  </sql>
+  <select id="selectByPrimaryKey" parameterType="java.lang.Long" resultMap="BaseResultMap">
+    select 
+    <include refid="Base_Column_List" />
+    from picking_record
+    where id = #{id,jdbcType=BIGINT}
+  </select>
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.Long">
+    delete from picking_record
+    where id = #{id,jdbcType=BIGINT}
+  </delete>
+  <insert id="insert" parameterType="org.example.wms.entity.PickingRecord">
+    insert into picking_record (id, picking_task_id, outbound_id, 
+      outbound_detail_id, sku_id, sku_code, 
+      sku_name, pick_qty, actual_qty, 
+      warehouse_id, zone_id, rack_id, 
+      bin_id, bin_code, batch_no, 
+      picker, pick_time, status, 
+      remark)
+    values (#{id,jdbcType=BIGINT}, #{pickingTaskId,jdbcType=BIGINT}, #{outboundId,jdbcType=BIGINT}, 
+      #{outboundDetailId,jdbcType=BIGINT}, #{skuId,jdbcType=BIGINT}, #{skuCode,jdbcType=VARCHAR}, 
+      #{skuName,jdbcType=VARCHAR}, #{pickQty,jdbcType=DECIMAL}, #{actualQty,jdbcType=DECIMAL}, 
+      #{warehouseId,jdbcType=BIGINT}, #{zoneId,jdbcType=BIGINT}, #{rackId,jdbcType=BIGINT}, 
+      #{binId,jdbcType=BIGINT}, #{binCode,jdbcType=VARCHAR}, #{batchNo,jdbcType=VARCHAR}, 
+      #{picker,jdbcType=VARCHAR}, #{pickTime,jdbcType=TIMESTAMP}, #{status,jdbcType=VARCHAR}, 
+      #{remark,jdbcType=VARCHAR})
+  </insert>
+  <insert id="insertSelective" parameterType="org.example.wms.entity.PickingRecord">
+    insert into picking_record
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        id,
+      </if>
+      <if test="pickingTaskId != null">
+        picking_task_id,
+      </if>
+      <if test="outboundId != null">
+        outbound_id,
+      </if>
+      <if test="outboundDetailId != null">
+        outbound_detail_id,
+      </if>
+      <if test="skuId != null">
+        sku_id,
+      </if>
+      <if test="skuCode != null">
+        sku_code,
+      </if>
+      <if test="skuName != null">
+        sku_name,
+      </if>
+      <if test="pickQty != null">
+        pick_qty,
+      </if>
+      <if test="actualQty != null">
+        actual_qty,
+      </if>
+      <if test="warehouseId != null">
+        warehouse_id,
+      </if>
+      <if test="zoneId != null">
+        zone_id,
+      </if>
+      <if test="rackId != null">
+        rack_id,
+      </if>
+      <if test="binId != null">
+        bin_id,
+      </if>
+      <if test="binCode != null">
+        bin_code,
+      </if>
+      <if test="batchNo != null">
+        batch_no,
+      </if>
+      <if test="picker != null">
+        picker,
+      </if>
+      <if test="pickTime != null">
+        pick_time,
+      </if>
+      <if test="status != null">
+        status,
+      </if>
+      <if test="remark != null">
+        remark,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        #{id,jdbcType=BIGINT},
+      </if>
+      <if test="pickingTaskId != null">
+        #{pickingTaskId,jdbcType=BIGINT},
+      </if>
+      <if test="outboundId != null">
+        #{outboundId,jdbcType=BIGINT},
+      </if>
+      <if test="outboundDetailId != null">
+        #{outboundDetailId,jdbcType=BIGINT},
+      </if>
+      <if test="skuId != null">
+        #{skuId,jdbcType=BIGINT},
+      </if>
+      <if test="skuCode != null">
+        #{skuCode,jdbcType=VARCHAR},
+      </if>
+      <if test="skuName != null">
+        #{skuName,jdbcType=VARCHAR},
+      </if>
+      <if test="pickQty != null">
+        #{pickQty,jdbcType=DECIMAL},
+      </if>
+      <if test="actualQty != null">
+        #{actualQty,jdbcType=DECIMAL},
+      </if>
+      <if test="warehouseId != null">
+        #{warehouseId,jdbcType=BIGINT},
+      </if>
+      <if test="zoneId != null">
+        #{zoneId,jdbcType=BIGINT},
+      </if>
+      <if test="rackId != null">
+        #{rackId,jdbcType=BIGINT},
+      </if>
+      <if test="binId != null">
+        #{binId,jdbcType=BIGINT},
+      </if>
+      <if test="binCode != null">
+        #{binCode,jdbcType=VARCHAR},
+      </if>
+      <if test="batchNo != null">
+        #{batchNo,jdbcType=VARCHAR},
+      </if>
+      <if test="picker != null">
+        #{picker,jdbcType=VARCHAR},
+      </if>
+      <if test="pickTime != null">
+        #{pickTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="status != null">
+        #{status,jdbcType=VARCHAR},
+      </if>
+      <if test="remark != null">
+        #{remark,jdbcType=VARCHAR},
+      </if>
+    </trim>
+  </insert>
+  <update id="updateByPrimaryKeySelective" parameterType="org.example.wms.entity.PickingRecord">
+    update picking_record
+    <set>
+      <if test="pickingTaskId != null">
+        picking_task_id = #{pickingTaskId,jdbcType=BIGINT},
+      </if>
+      <if test="outboundId != null">
+        outbound_id = #{outboundId,jdbcType=BIGINT},
+      </if>
+      <if test="outboundDetailId != null">
+        outbound_detail_id = #{outboundDetailId,jdbcType=BIGINT},
+      </if>
+      <if test="skuId != null">
+        sku_id = #{skuId,jdbcType=BIGINT},
+      </if>
+      <if test="skuCode != null">
+        sku_code = #{skuCode,jdbcType=VARCHAR},
+      </if>
+      <if test="skuName != null">
+        sku_name = #{skuName,jdbcType=VARCHAR},
+      </if>
+      <if test="pickQty != null">
+        pick_qty = #{pickQty,jdbcType=DECIMAL},
+      </if>
+      <if test="actualQty != null">
+        actual_qty = #{actualQty,jdbcType=DECIMAL},
+      </if>
+      <if test="warehouseId != null">
+        warehouse_id = #{warehouseId,jdbcType=BIGINT},
+      </if>
+      <if test="zoneId != null">
+        zone_id = #{zoneId,jdbcType=BIGINT},
+      </if>
+      <if test="rackId != null">
+        rack_id = #{rackId,jdbcType=BIGINT},
+      </if>
+      <if test="binId != null">
+        bin_id = #{binId,jdbcType=BIGINT},
+      </if>
+      <if test="binCode != null">
+        bin_code = #{binCode,jdbcType=VARCHAR},
+      </if>
+      <if test="batchNo != null">
+        batch_no = #{batchNo,jdbcType=VARCHAR},
+      </if>
+      <if test="picker != null">
+        picker = #{picker,jdbcType=VARCHAR},
+      </if>
+      <if test="pickTime != null">
+        pick_time = #{pickTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="status != null">
+        status = #{status,jdbcType=VARCHAR},
+      </if>
+      <if test="remark != null">
+        remark = #{remark,jdbcType=VARCHAR},
+      </if>
+    </set>
+    where id = #{id,jdbcType=BIGINT}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="org.example.wms.entity.PickingRecord">
+    update picking_record
+    set picking_task_id = #{pickingTaskId,jdbcType=BIGINT},
+      outbound_id = #{outboundId,jdbcType=BIGINT},
+      outbound_detail_id = #{outboundDetailId,jdbcType=BIGINT},
+      sku_id = #{skuId,jdbcType=BIGINT},
+      sku_code = #{skuCode,jdbcType=VARCHAR},
+      sku_name = #{skuName,jdbcType=VARCHAR},
+      pick_qty = #{pickQty,jdbcType=DECIMAL},
+      actual_qty = #{actualQty,jdbcType=DECIMAL},
+      warehouse_id = #{warehouseId,jdbcType=BIGINT},
+      zone_id = #{zoneId,jdbcType=BIGINT},
+      rack_id = #{rackId,jdbcType=BIGINT},
+      bin_id = #{binId,jdbcType=BIGINT},
+      bin_code = #{binCode,jdbcType=VARCHAR},
+      batch_no = #{batchNo,jdbcType=VARCHAR},
+      picker = #{picker,jdbcType=VARCHAR},
+      pick_time = #{pickTime,jdbcType=TIMESTAMP},
+      status = #{status,jdbcType=VARCHAR},
+      remark = #{remark,jdbcType=VARCHAR}
+    where id = #{id,jdbcType=BIGINT}
+  </update>
+  <select id="selectAll" resultMap="BaseResultMap">
+    select 
+    <include refid="Base_Column_List" />
+    from picking_record
+  </select>
+  <select id="selectByPickingTaskId" parameterType="java.lang.Long" resultMap="BaseResultMap">
+    select 
+    <include refid="Base_Column_List" />
+    from picking_record
+    where picking_task_id = #{pickingTaskId,jdbcType=BIGINT}
+    order by id
+  </select>
+  <select id="selectByOutboundId" parameterType="java.lang.Long" resultMap="BaseResultMap">
+    select 
+    <include refid="Base_Column_List" />
+    from picking_record
+    where outbound_id = #{outboundId,jdbcType=BIGINT}
+    order by id
+  </select>
+  <select id="selectByCondition" parameterType="org.example.wms.entity.PickingRecord" resultMap="BaseResultMap">
+    select 
+    <include refid="Base_Column_List" />
+    from picking_record
+    <where>
+      <if test="pickingTaskId != null">
+        and picking_task_id = #{pickingTaskId}
+      </if>
+      <if test="outboundId != null">
+        and outbound_id = #{outboundId}
+      </if>
+      <if test="skuId != null">
+        and sku_id = #{skuId}
+      </if>
+      <if test="skuCode != null and skuCode != ''">
+        and sku_code like concat('%', #{skuCode}, '%')
+      </if>
+      <if test="status != null and status != ''">
+        and status = #{status}
+      </if>
+      <if test="picker != null and picker != ''">
+        and picker like concat('%', #{picker}, '%')
+      </if>
+    </where>
+    order by pick_time desc, id
+  </select>
+</mapper>

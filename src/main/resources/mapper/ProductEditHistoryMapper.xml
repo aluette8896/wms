@@ -1,0 +1,172 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="org.example.wms.mapper.ProductEditHistoryMapper">
+  <resultMap id="BaseResultMap" type="org.example.wms.entity.ProductEditHistory">
+    <id column="id" jdbcType="BIGINT" property="id" />
+    <result column="sku_id" jdbcType="BIGINT" property="skuId" />
+    <result column="field" jdbcType="VARCHAR" property="field" />
+    <result column="old_value" jdbcType="VARCHAR" property="oldValue" />
+    <result column="new_value" jdbcType="VARCHAR" property="newValue" />
+    <result column="operation_type" jdbcType="VARCHAR" property="operationType" />
+    <result column="operator" jdbcType="VARCHAR" property="operator" />
+    <result column="operation_time" jdbcType="TIMESTAMP" property="operationTime" />
+    <result column="remark" jdbcType="VARCHAR" property="remark" />
+  </resultMap>
+  <sql id="Base_Column_List">
+    id, sku_id, field, old_value, new_value, operation_type, operator, operation_time, 
+    remark
+  </sql>
+  <select id="selectByPrimaryKey" parameterType="java.lang.Long" resultMap="BaseResultMap">
+    select 
+    <include refid="Base_Column_List" />
+    from product_edit_history
+    where id = #{id,jdbcType=BIGINT}
+  </select>
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.Long">
+    delete from product_edit_history
+    where id = #{id,jdbcType=BIGINT}
+  </delete>
+  <insert id="insert" parameterType="org.example.wms.entity.ProductEditHistory">
+    insert into product_edit_history (id, sku_id, field, 
+      old_value, new_value, operation_type, 
+      operator, operation_time, remark)
+    values (#{id,jdbcType=BIGINT}, #{skuId,jdbcType=BIGINT}, #{field,jdbcType=VARCHAR}, 
+      #{oldValue,jdbcType=VARCHAR}, #{newValue,jdbcType=VARCHAR}, #{operationType,jdbcType=VARCHAR}, 
+      #{operator,jdbcType=VARCHAR}, #{operationTime,jdbcType=TIMESTAMP}, #{remark,jdbcType=VARCHAR})
+  </insert>
+  <insert id="insertSelective" parameterType="org.example.wms.entity.ProductEditHistory">
+    insert into product_edit_history
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        id,
+      </if>
+      <if test="skuId != null">
+        sku_id,
+      </if>
+      <if test="field != null">
+        field,
+      </if>
+      <if test="oldValue != null">
+        old_value,
+      </if>
+      <if test="newValue != null">
+        new_value,
+      </if>
+      <if test="operationType != null">
+        operation_type,
+      </if>
+      <if test="operator != null">
+        operator,
+      </if>
+      <if test="operationTime != null">
+        operation_time,
+      </if>
+      <if test="remark != null">
+        remark,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        #{id,jdbcType=BIGINT},
+      </if>
+      <if test="skuId != null">
+        #{skuId,jdbcType=BIGINT},
+      </if>
+      <if test="field != null">
+        #{field,jdbcType=VARCHAR},
+      </if>
+      <if test="oldValue != null">
+        #{oldValue,jdbcType=VARCHAR},
+      </if>
+      <if test="newValue != null">
+        #{newValue,jdbcType=VARCHAR},
+      </if>
+      <if test="operationType != null">
+        #{operationType,jdbcType=VARCHAR},
+      </if>
+      <if test="operator != null">
+        #{operator,jdbcType=VARCHAR},
+      </if>
+      <if test="operationTime != null">
+        #{operationTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="remark != null">
+        #{remark,jdbcType=VARCHAR},
+      </if>
+    </trim>
+  </insert>
+  <update id="updateByPrimaryKeySelective" parameterType="org.example.wms.entity.ProductEditHistory">
+    update product_edit_history
+    <set>
+      <if test="skuId != null">
+        sku_id = #{skuId,jdbcType=BIGINT},
+      </if>
+      <if test="field != null">
+        field = #{field,jdbcType=VARCHAR},
+      </if>
+      <if test="oldValue != null">
+        old_value = #{oldValue,jdbcType=VARCHAR},
+      </if>
+      <if test="newValue != null">
+        new_value = #{newValue,jdbcType=VARCHAR},
+      </if>
+      <if test="operationType != null">
+        operation_type = #{operationType,jdbcType=VARCHAR},
+      </if>
+      <if test="operator != null">
+        operator = #{operator,jdbcType=VARCHAR},
+      </if>
+      <if test="operationTime != null">
+        operation_time = #{operationTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="remark != null">
+        remark = #{remark,jdbcType=VARCHAR},
+      </if>
+    </set>
+    where id = #{id,jdbcType=BIGINT}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="org.example.wms.entity.ProductEditHistory">
+    update product_edit_history
+    set sku_id = #{skuId,jdbcType=BIGINT},
+      field = #{field,jdbcType=VARCHAR},
+      old_value = #{oldValue,jdbcType=VARCHAR},
+      new_value = #{newValue,jdbcType=VARCHAR},
+      operation_type = #{operationType,jdbcType=VARCHAR},
+      operator = #{operator,jdbcType=VARCHAR},
+      operation_time = #{operationTime,jdbcType=TIMESTAMP},
+      remark = #{remark,jdbcType=VARCHAR}
+    where id = #{id,jdbcType=BIGINT}
+  </update>
+  <select id="selectAll" resultMap="BaseResultMap">
+    select 
+    <include refid="Base_Column_List" />
+    from product_edit_history
+  </select>
+  <select id="selectBySkuId" parameterType="java.lang.Long" resultMap="BaseResultMap">
+    select 
+    <include refid="Base_Column_List" />
+    from product_edit_history
+    where sku_id = #{skuId,jdbcType=BIGINT}
+    order by operation_time desc
+  </select>
+  <select id="selectByCondition" parameterType="org.example.wms.entity.ProductEditHistory" resultMap="BaseResultMap">
+    select 
+    <include refid="Base_Column_List" />
+    from product_edit_history
+    <where>
+      <if test="skuId != null">
+        and sku_id = #{skuId}
+      </if>
+      <if test="field != null and field != ''">
+        and field = #{field}
+      </if>
+      <if test="operationType != null and operationType != ''">
+        and operation_type = #{operationType}
+      </if>
+      <if test="operator != null and operator != ''">
+        and operator like concat('%', #{operator}, '%')
+      </if>
+    </where>
+    order by operation_time desc
+  </select>
+</mapper>

@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="org.example.wms.mapper.OutboundDetailsMapper">
+  <resultMap id="BaseResultMap" type="org.example.wms.entity.OutboundDetails">
+    <id column="id" jdbcType="BIGINT" property="id" />
+    <result column="outbound_id" jdbcType="BIGINT" property="outboundId" />
+    <result column="sku_id" jdbcType="BIGINT" property="skuId" />
+    <result column="qty" jdbcType="DECIMAL" property="qty" />
+    <result column="remark" jdbcType="VARCHAR" property="remark" />
+  </resultMap>
+  <sql id="Base_Column_List">
+    id, outbound_id, sku_id, qty, remark
+  </sql>
+  <select id="selectByPrimaryKey" parameterType="java.lang.Long" resultMap="BaseResultMap">
+    select 
+    <include refid="Base_Column_List" />
+    from outbound_details
+    where id = #{id,jdbcType=BIGINT}
+  </select>
+  <select id="selectByOutboundId" parameterType="java.lang.Long" resultMap="BaseResultMap">
+    select 
+    <include refid="Base_Column_List" />
+    from outbound_details
+    where outbound_id = #{outboundId,jdbcType=BIGINT}
+  </select>
+  <select id="selectByCondition" parameterType="org.example.wms.entity.OutboundDetails" resultMap="BaseResultMap">
+    select 
+    <include refid="Base_Column_List" />
+    from outbound_details
+    <where>
+      <if test="outboundId != null">
+        and outbound_id = #{outboundId,jdbcType=BIGINT}
+      </if>
+      <if test="skuId != null">
+        and sku_id = #{skuId,jdbcType=BIGINT}
+      </if>
+    </where>
+  </select>
+  <select id="selectAll" resultMap="BaseResultMap">
+    select 
+    <include refid="Base_Column_List" />
+    from outbound_details
+  </select>
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.Long">
+    delete from outbound_details
+    where id = #{id,jdbcType=BIGINT}
+  </delete>
+  <insert id="insert" parameterType="org.example.wms.entity.OutboundDetails">
+    insert into outbound_details (id, outbound_id, sku_id, 
+      qty, remark)
+    values (#{id,jdbcType=BIGINT}, #{outboundId,jdbcType=BIGINT}, #{skuId,jdbcType=BIGINT}, 
+      #{qty,jdbcType=DECIMAL}, #{remark,jdbcType=VARCHAR})
+  </insert>
+  <insert id="insertSelective" parameterType="org.example.wms.entity.OutboundDetails">
+    insert into outbound_details
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        id,
+      </if>
+      <if test="outboundId != null">
+        outbound_id,
+      </if>
+      <if test="skuId != null">
+        sku_id,
+      </if>
+      <if test="qty != null">
+        qty,
+      </if>
+      <if test="remark != null">
+        remark,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        #{id,jdbcType=BIGINT},
+      </if>
+      <if test="outboundId != null">
+        #{outboundId,jdbcType=BIGINT},
+      </if>
+      <if test="skuId != null">
+        #{skuId,jdbcType=BIGINT},
+      </if>
+      <if test="qty != null">
+        #{qty,jdbcType=DECIMAL},
+      </if>
+      <if test="remark != null">
+        #{remark,jdbcType=VARCHAR},
+      </if>
+    </trim>
+  </insert>
+  <update id="updateByPrimaryKeySelective" parameterType="org.example.wms.entity.OutboundDetails">
+    update outbound_details
+    <set>
+      <if test="outboundId != null">
+        outbound_id = #{outboundId,jdbcType=BIGINT},
+      </if>
+      <if test="skuId != null">
+        sku_id = #{skuId,jdbcType=BIGINT},
+      </if>
+      <if test="qty != null">
+        qty = #{qty,jdbcType=DECIMAL},
+      </if>
+      <if test="remark != null">
+        remark = #{remark,jdbcType=VARCHAR},
+      </if>
+    </set>
+    where id = #{id,jdbcType=BIGINT}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="org.example.wms.entity.OutboundDetails">
+    update outbound_details
+    set outbound_id = #{outboundId,jdbcType=BIGINT},
+      sku_id = #{skuId,jdbcType=BIGINT},
+      qty = #{qty,jdbcType=DECIMAL},
+      remark = #{remark,jdbcType=VARCHAR}
+    where id = #{id,jdbcType=BIGINT}
+  </update>
+</mapper>

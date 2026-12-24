@@ -1,0 +1,183 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="org.example.wms.mapper.WarehouseZoneMapper">
+  <resultMap id="BaseResultMap" type="org.example.wms.entity.WarehouseZone">
+    <id column="id" jdbcType="BIGINT" property="id" />
+    <result column="zone_code" jdbcType="VARCHAR" property="zoneCode" />
+    <result column="zone_name" jdbcType="VARCHAR" property="zoneName" />
+    <result column="internal_name" jdbcType="VARCHAR" property="internalName" />
+    <result column="warehouse_id" jdbcType="BIGINT" property="warehouseId" />
+    <result column="layers" jdbcType="INTEGER" property="layers" />
+    <result column="length" jdbcType="DECIMAL" property="length" />
+    <result column="width" jdbcType="DECIMAL" property="width" />
+    <result column="is_enabled" jdbcType="BOOLEAN" property="isEnabled" />
+    <result column="remark" jdbcType="VARCHAR" property="remark" />
+  </resultMap>
+  <sql id="Base_Column_List">
+    id, zone_code, zone_name, internal_name, warehouse_id, layers, length, width, is_enabled, remark
+  </sql>
+  <select id="selectByPrimaryKey" parameterType="java.lang.Long" resultMap="BaseResultMap">
+    select 
+    <include refid="Base_Column_List" />
+    from warehouse_zone
+    where id = #{id,jdbcType=BIGINT}
+  </select>
+  <select id="selectByName" parameterType="java.lang.String" resultMap="BaseResultMap">
+    select 
+    <include refid="Base_Column_List" />
+    from warehouse_zone
+    where zone_name = #{zoneName,jdbcType=VARCHAR}
+  </select>
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.Long">
+    delete from warehouse_zone
+    where id = #{id,jdbcType=BIGINT}
+  </delete>
+  <insert id="insert" parameterType="org.example.wms.entity.WarehouseZone">
+    insert into warehouse_zone (id, zone_code, zone_name, internal_name, warehouse_id, 
+      layers, length, width, 
+      is_enabled, remark)
+    values (#{id,jdbcType=BIGINT}, #{zoneCode,jdbcType=VARCHAR}, #{zoneName,jdbcType=VARCHAR}, #{internalName,jdbcType=VARCHAR}, #{warehouseId,jdbcType=BIGINT}, 
+      #{layers,jdbcType=INTEGER}, #{length,jdbcType=DECIMAL}, #{width,jdbcType=DECIMAL}, 
+      #{isEnabled,jdbcType=BOOLEAN}, #{remark,jdbcType=VARCHAR})
+  </insert>
+  <insert id="insertSelective" parameterType="org.example.wms.entity.WarehouseZone">
+    insert into warehouse_zone
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        id,
+      </if>
+      <if test="zoneCode != null">
+        zone_code,
+      </if>
+      <if test="zoneName != null">
+        zone_name,
+      </if>
+      <if test="internalName != null">
+        internal_name,
+      </if>
+      <if test="warehouseId != null">
+        warehouse_id,
+      </if>
+      <if test="layers != null">
+        layers,
+      </if>
+      <if test="length != null">
+        length,
+      </if>
+      <if test="width != null">
+        width,
+      </if>
+      <if test="isEnabled != null">
+        is_enabled,
+      </if>
+      <if test="remark != null">
+        remark,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        #{id,jdbcType=BIGINT},
+      </if>
+      <if test="zoneCode != null">
+        #{zoneCode,jdbcType=VARCHAR},
+      </if>
+      <if test="zoneName != null">
+        #{zoneName,jdbcType=VARCHAR},
+      </if>
+      <if test="internalName != null">
+        #{internalName,jdbcType=VARCHAR},
+      </if>
+      <if test="warehouseId != null">
+        #{warehouseId,jdbcType=BIGINT},
+      </if>
+      <if test="layers != null">
+        #{layers,jdbcType=INTEGER},
+      </if>
+      <if test="length != null">
+        #{length,jdbcType=DECIMAL},
+      </if>
+      <if test="width != null">
+        #{width,jdbcType=DECIMAL},
+      </if>
+      <if test="isEnabled != null">
+        #{isEnabled,jdbcType=BOOLEAN},
+      </if>
+      <if test="remark != null">
+        #{remark,jdbcType=VARCHAR},
+      </if>
+    </trim>
+  </insert>
+  <update id="updateByPrimaryKeySelective" parameterType="org.example.wms.entity.WarehouseZone">
+    update warehouse_zone
+    <set>
+      <if test="zoneCode != null">
+        zone_code = #{zoneCode,jdbcType=VARCHAR},
+      </if>
+      <if test="zoneName != null">
+        zone_name = #{zoneName,jdbcType=VARCHAR},
+      </if>
+      <if test="internalName != null">
+        internal_name = #{internalName,jdbcType=VARCHAR},
+      </if>
+      <if test="warehouseId != null">
+        warehouse_id = #{warehouseId,jdbcType=BIGINT},
+      </if>
+      <if test="layers != null">
+        layers = #{layers,jdbcType=INTEGER},
+      </if>
+      <if test="length != null">
+        length = #{length,jdbcType=DECIMAL},
+      </if>
+      <if test="width != null">
+        width = #{width,jdbcType=DECIMAL},
+      </if>
+      <if test="isEnabled != null">
+        is_enabled = #{isEnabled,jdbcType=BOOLEAN},
+      </if>
+      <if test="remark != null">
+        remark = #{remark,jdbcType=VARCHAR},
+      </if>
+    </set>
+    where id = #{id,jdbcType=BIGINT}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="org.example.wms.entity.WarehouseZone">
+    update warehouse_zone
+    set zone_code = #{zoneCode,jdbcType=VARCHAR},
+      zone_name = #{zoneName,jdbcType=VARCHAR},
+      internal_name = #{internalName,jdbcType=VARCHAR},
+      warehouse_id = #{warehouseId,jdbcType=BIGINT},
+      layers = #{layers,jdbcType=INTEGER},
+      length = #{length,jdbcType=DECIMAL},
+      width = #{width,jdbcType=DECIMAL},
+      is_enabled = #{isEnabled,jdbcType=BOOLEAN},
+      remark = #{remark,jdbcType=VARCHAR}
+    where id = #{id,jdbcType=BIGINT}
+  </update>
+  <select id="selectAll" resultMap="BaseResultMap">
+    select 
+    <include refid="Base_Column_List" />
+    from warehouse_zone
+  </select>
+  <select id="selectByCondition" parameterType="org.example.wms.entity.WarehouseZone" resultMap="BaseResultMap">
+    select 
+    <include refid="Base_Column_List" />
+    from warehouse_zone
+    <where>
+      <if test="warehouseId != null">
+        and warehouse_id = #{warehouseId}
+      </if>
+      <if test="zoneName != null and zoneName != ''">
+        and zone_name like concat('%', #{zoneName}, '%')
+      </if>
+      <if test="isEnabled != null">
+        and is_enabled = #{isEnabled}
+      </if>
+    </where>
+  </select>
+  <select id="selectByWarehouseId" parameterType="java.lang.Long" resultMap="BaseResultMap">
+    select 
+    <include refid="Base_Column_List" />
+    from warehouse_zone
+    where warehouse_id = #{warehouseId,jdbcType=BIGINT}
+  </select>
+</mapper>

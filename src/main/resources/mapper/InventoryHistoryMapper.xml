@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="org.example.wms.mapper.InventoryHistoryMapper">
+    <resultMap id="BaseResultMap" type="org.example.wms.entity.InventoryHistory">
+        <id column="id" jdbcType="BIGINT" property="id"/>
+        <result column="bin_id" jdbcType="BIGINT" property="binId"/>
+        <result column="before_qty" jdbcType="DECIMAL" property="beforeQty"/>
+        <result column="after_qty" jdbcType="DECIMAL" property="afterQty"/>
+        <result column="diff_qty" jdbcType="DECIMAL" property="diffQty"/>
+        <result column="inventory_op_type" jdbcType="VARCHAR" property="inventoryOpType"/>
+        <result column="related_order_id" jdbcType="BIGINT" property="relatedOrderId"/>
+        <result column="operation_date" jdbcType="TIMESTAMP" property="operationDate"/>
+        <result column="operator_id" jdbcType="BIGINT" property="operatorId"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id, bin_id, before_qty, after_qty, diff_qty, inventory_op_type, related_order_id, operation_date, operator_id
+    </sql>
+
+    <insert id="insert" parameterType="org.example.wms.entity.InventoryHistory">
+        INSERT INTO inventory_history (id, bin_id, before_qty, after_qty, diff_qty, inventory_op_type, related_order_id, operation_date, operator_id)
+        VALUES (#{id,jdbcType=BIGINT}, #{binId,jdbcType=BIGINT}, #{beforeQty,jdbcType=DECIMAL}, 
+                #{afterQty,jdbcType=DECIMAL}, #{diffQty,jdbcType=DECIMAL}, #{inventoryOpType,jdbcType=VARCHAR}, 
+                #{relatedOrderId,jdbcType=BIGINT}, #{operationDate,jdbcType=TIMESTAMP}, #{operatorId,jdbcType=BIGINT})
+    </insert>
+
+    <insert id="insertSelective" parameterType="org.example.wms.entity.InventoryHistory">
+        INSERT INTO inventory_history
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">id,</if>
+            <if test="binId != null">bin_id,</if>
+            <if test="beforeQty != null">before_qty,</if>
+            <if test="afterQty != null">after_qty,</if>
+            <if test="diffQty != null">diff_qty,</if>
+            <if test="inventoryOpType != null">inventory_op_type,</if>
+            <if test="relatedOrderId != null">related_order_id,</if>
+            <if test="operationDate != null">operation_date,</if>
+            <if test="operatorId != null">operator_id,</if>
+        </trim>
+        <trim prefix="VALUES (" suffix=")" suffixOverrides=",">
+            <if test="id != null">#{id,jdbcType=BIGINT},</if>
+            <if test="binId != null">#{binId,jdbcType=BIGINT},</if>
+            <if test="beforeQty != null">#{beforeQty,jdbcType=DECIMAL},</if>
+            <if test="afterQty != null">#{afterQty,jdbcType=DECIMAL},</if>
+            <if test="diffQty != null">#{diffQty,jdbcType=DECIMAL},</if>
+            <if test="inventoryOpType != null">#{inventoryOpType,jdbcType=VARCHAR},</if>
+            <if test="relatedOrderId != null">#{relatedOrderId,jdbcType=BIGINT},</if>
+            <if test="operationDate != null">#{operationDate,jdbcType=TIMESTAMP},</if>
+            <if test="operatorId != null">#{operatorId,jdbcType=BIGINT},</if>
+        </trim>
+    </insert>
+
+    <select id="selectByPrimaryKey" parameterType="java.lang.Long" resultMap="BaseResultMap">
+        SELECT <include refid="Base_Column_List"/>
+        FROM inventory_history
+        WHERE id = #{id,jdbcType=BIGINT}
+    </select>
+
+    <delete id="deleteByPrimaryKey" parameterType="java.lang.Long">
+        DELETE FROM inventory_history
+        WHERE id = #{id,jdbcType=BIGINT}
+    </delete>
+
+    <select id="selectAll" resultMap="BaseResultMap">
+        SELECT <include refid="Base_Column_List"/>
+        FROM inventory_history
+    </select>
+
+    <select id="selectByCondition" parameterType="org.example.wms.entity.InventoryHistory" resultMap="BaseResultMap">
+        SELECT <include refid="Base_Column_List"/>
+        FROM inventory_history
+        <where>
+            <if test="binId != null">AND bin_id = #{binId,jdbcType=BIGINT}</if>
+            <if test="inventoryOpType != null">AND inventory_op_type = #{inventoryOpType,jdbcType=VARCHAR}</if>
+            <if test="relatedOrderId != null">AND related_order_id = #{relatedOrderId,jdbcType=BIGINT}</if>
+            <if test="operatorId != null">AND operator_id = #{operatorId,jdbcType=BIGINT}</if>
+        </where>
+    </select>
+
+    <select id="selectByBinId" parameterType="java.lang.Long" resultMap="BaseResultMap">
+        SELECT <include refid="Base_Column_List"/>
+        FROM inventory_history
+        WHERE bin_id = #{binId,jdbcType=BIGINT}
+    </select>
+
+    <select id="selectByRelatedOrderId" parameterType="java.lang.Long" resultMap="BaseResultMap">
+        SELECT <include refid="Base_Column_List"/>
+        FROM inventory_history
+        WHERE related_order_id = #{relatedOrderId,jdbcType=BIGINT}
+    </select>
+
+    <select id="selectByOperatorId" parameterType="java.lang.Long" resultMap="BaseResultMap">
+        SELECT <include refid="Base_Column_List"/>
+        FROM inventory_history
+        WHERE operator_id = #{operatorId,jdbcType=BIGINT}
+    </select>
+</mapper>
